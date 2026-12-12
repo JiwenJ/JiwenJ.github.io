@@ -2,7 +2,7 @@
     "use strict";
 
     function initializeArticle(article) {
-        const headings = Array.from(article.querySelectorAll(".post-content h2[id], .post-content h3[id]"));
+        const headings = Array.from(article.querySelectorAll(".post-content h2[id], .post-content h3[id], #comments"));
         const tocLinks = Array.from(article.querySelectorAll("aside.article-toc a[href^='#'], .toc a[href^='#']"));
         const content = article.querySelector(".post-content");
         const rail = article.querySelector(".reference-sidebar");

@@ -45,7 +45,6 @@ ShowToc: true
 <li><a href="https://timharris.uk/" target="_blank" rel="noopener">Tim Harris</a></li>
 </ul>
 <h3 id="misc">Misc</h3>
-<h3 id="comment">Comment:</h3>
 <h3 id="reference">Reference</h3>
 <ul>
 <li><a href="https://github.com/search?q=NJU&#43;dissys&amp;type=repositories&amp;s=updated&amp;o=desc" target="_blank" rel="noopener">NJU Dissys Reference in GitHub </a></li>

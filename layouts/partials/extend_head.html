@@ -1,6 +1,11 @@
 <link rel="preload" href="{{ "fonts/source-serif-4/source-serif-4-latin-opsz-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" href="{{ "fonts/source-sans-3/SourceSans3VF-Upright.woff2" | relURL }}" as="font" type="font/woff2" crossorigin="anonymous">
 
+{{- if and .IsPage (.Param "comments") (not .Draft) }}
+{{- /* Discussions created from localhost should always link back to the public post. */}}
+<meta name="giscus:backlink" content="{{ strings.TrimRight "/" (site.Params.shareBaseURL | default site.BaseURL) }}{{ .RelPermalink }}">
+{{- end }}
+
 {{- /* Busuanzi fills in the view counter under a blog post's title; no other page shows a count. */ -}}
 {{- $engagement := site.Params.blogEngagement -}}
 {{- if and .IsPage (eq .Section "blog") $engagement.enabled (not $engagement.serverURL) }}

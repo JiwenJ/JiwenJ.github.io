@@ -29,9 +29,14 @@ params:
     enabled: true
     # Set a deployed Waline server URL to enable shared likes and page views.
     # Until configured, article views reuse the existing Busuanzi integration.
-    # Shared likes and list counters are only enabled with a server URL.
+    # Leave unset to use giscus for reactions and Busuanzi for views.
     serverURL: ""
-  # comments: false
+  # Public identifiers for per-article GitHub Discussions.
+  giscus:
+    repo: "JiwenJ/JiwenJ.github.io"
+    repoID: "R_kgDOR7NOZQ"
+    category: "Announcements"
+    categoryID: "DIC_kwDOR7NOZc4DNS4x"
   images: ["images/myself.jpg"]
 
   profileMode:
@@ -168,7 +173,13 @@ params:
   #     keys: ["title", "permalink", "summary", "content"]
 
 ###############################
-cascade: # prevent content/news/* and content/pubs/* from being rendered as regular pages
+cascade:
+  - target:
+      path: /blog/**
+      kind: page
+    params:
+      comments: true
+  # Do not render individual news and publication entries as regular pages.
   - target:
       path: /news/**
     build:

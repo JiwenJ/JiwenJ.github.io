@@ -1,0 +1,28 @@
+{{- $ui := partial "article_ui.html" . -}}
+{{- $config := site.Params.giscus -}}
+{{- /* Keep old #comment links working without replacing a post's own heading. */ -}}
+{{- $titleID := cond (strings.Contains .Content `id="comment"`) "comments-title" "comment" -}}
+<section id="comments" class="blog-discussion" aria-labelledby="{{ $titleID }}">
+  <header>
+    <h2 id="{{ $titleID }}">{{ $ui.discussionTitle }}</h2>
+    <a href="https://github.com/{{ $config.repo }}/discussions" target="_blank" rel="noopener noreferrer"
+       aria-label="{{ $ui.discussionOpen }}" title="{{ $ui.discussionOpen }}">
+      GitHub
+      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg>
+    </a>
+  </header>
+  <p class="discussion-hint">{{ $ui.discussionHint }}</p>
+  <div class="discussion-status" role="status" hidden>
+    <span data-loading>{{ $ui.discussionLoading }}</span>
+    <span data-failed hidden>{{ $ui.discussionError }}</span>
+    <button type="button" hidden>{{ $ui.discussionRetry }}</button>
+  </div>
+  <noscript>{{ $ui.discussionNoScript }}</noscript>
+  <div class="giscus" id="post-discussion"
+       data-repo="{{ $config.repo }}" data-repo-id="{{ $config.repoID }}"
+       data-category="{{ $config.category }}" data-category-id="{{ $config.categoryID }}"
+       data-mapping="specific" data-term="{{ strings.TrimPrefix "/" .RelPermalink }}" data-strict="1"
+       data-reactions-enabled="1" data-input-position="top" data-lang="{{ $ui.lang | default "en" }}"></div>
+</section>
+{{- $script := resources.Get "js/blog-discussion.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous"></script>

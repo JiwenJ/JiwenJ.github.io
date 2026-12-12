@@ -9,6 +9,13 @@ zh:
   references: 参考文献
   viewsLabel: 文章浏览量
   viewsSuffix: 次阅读
+  discussionTitle: 点赞与评论
+  discussionHint: 登录 GitHub 后，点笑脸选择 👍 即可点赞，也可以留下公开评论。
+  discussionLoading: 正在加载讨论…
+  discussionError: 暂时无法加载讨论，请重试或前往 GitHub 查看。
+  discussionRetry: 重试
+  discussionNoScript: 请启用 JavaScript，或前往 GitHub 查看讨论。
+  discussionOpen: 在 GitHub 查看讨论
   shareTrigger: 分享…
   shareTriggerLabel: 分享文章链接
   shareTitle: 分享这篇文章
@@ -31,6 +38,13 @@ en:
   references: References
   viewsLabel: Article views
   viewsSuffix: views
+  discussionTitle: Likes & comments
+  discussionHint: Sign in with GitHub to leave a public comment or choose 👍 from the reactions menu.
+  discussionLoading: Loading discussion…
+  discussionError: Couldn’t load the discussion. Try again or view it on GitHub.
+  discussionRetry: Retry
+  discussionNoScript: Enable JavaScript or view the discussion on GitHub.
+  discussionOpen: View discussions on GitHub
   shareTrigger: Share…
   shareTriggerLabel: Share this article
   shareTitle: Share this article

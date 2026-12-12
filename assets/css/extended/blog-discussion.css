@@ -1,0 +1,77 @@
+.blog-discussion {
+    margin-block: 40px 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--tertiary);
+    font: 400 15px/1.55 var(--blog-sans);
+    scroll-margin-top: 20px;
+}
+
+.blog-discussion header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.blog-discussion h2 {
+    font: 500 24px/1.35 var(--blog-serif);
+    margin: 0;
+}
+
+.blog-discussion header a {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-height: 36px;
+    font-size: 14px;
+}
+
+.blog-discussion header a:hover,
+.discussion-status button {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.discussion-hint {
+    margin: 6px 0 20px;
+    color: var(--secondary);
+}
+
+.discussion-status:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+    padding: 12px 18px;
+    border-radius: var(--radius);
+    background: var(--code-bg);
+}
+
+.discussion-status button {
+    min-height: 44px;
+    font: inherit;
+    font-weight: 600;
+}
+
+.blog-discussion .giscus {
+    scroll-margin-top: 128px;
+}
+
+.blog-discussion .giscus-frame {
+    display: block;
+    border: 0;
+    width: 100%;
+}
+
+@media (max-width: 640px) {
+    .blog-discussion {
+        margin-top: 30px;
+        padding-top: 18px;
+        font-size: 14px;
+    }
+
+    .blog-discussion h2 {
+        font-size: 21px;
+    }
+}

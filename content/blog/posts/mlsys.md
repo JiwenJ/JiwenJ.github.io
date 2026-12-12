@@ -59,7 +59,6 @@ ShowToc: true
 </ul>
 <h3 id="large-language-model-training">Large Language Model Training</h3>
 <h3 id="large-language-model-inference">Large Language Model Inference</h3>
-<h3 id="comment">Comment:</h3>
 <h3 id="reference">Reference</h3>
 <ul>
 <li><a href="https://deconx.cn/blog/2024/01/01/mlsys#cuda" target="_blank" rel="noopener">ML system 入坑指南 </a></li>
