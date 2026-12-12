@@ -10,7 +10,7 @@ zh:
   viewsLabel: 文章浏览量
   viewsSuffix: 次阅读
   discussionTitle: 点赞与评论
-  discussionHint: 登录 GitHub 后，点笑脸选择 👍 即可点赞，也可以留下公开评论。
+  discussionHint: 登录 GitHub 后，点笑脸选 👍 点赞，或发表公开评论。
   discussionLoading: 正在加载讨论…
   discussionError: 暂时无法加载讨论，请重试或前往 GitHub 查看。
   discussionRetry: 重试
@@ -39,7 +39,7 @@ en:
   viewsLabel: Article views
   viewsSuffix: views
   discussionTitle: Likes & comments
-  discussionHint: Sign in with GitHub to leave a public comment or choose 👍 from the reactions menu.
+  discussionHint: Sign in with GitHub to comment publicly or choose 👍 from the smiley menu.
   discussionLoading: Loading discussion…
   discussionError: Couldn’t load the discussion. Try again or view it on GitHub.
   discussionRetry: Retry
