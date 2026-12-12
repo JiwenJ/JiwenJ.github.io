@@ -1,5 +1,6 @@
 ---
 title: "Dancing in Fetters: Pareto-Optimal On-Device LLMs via Hardware Co-Design"
+short_title: "Dancing in Fetters"
 date: 2026-02-10
 authors: ["Luoyang Sun", "Jiwen Jiang", "Yifeng Ding", "Fengfa Li", "Yan Song", "Haifeng Zhang", "Lei Ren", "Kun Zhan", "Chen Wei", "Xie Yan", "Jun Wang", "Cheng Deng"]
 venue: "NeurIPS"

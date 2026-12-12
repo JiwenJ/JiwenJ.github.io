@@ -292,17 +292,26 @@
 }
 
 .academic-home .publications-list {
-    gap: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+
+/* Let an expanded paper grow without stretching its neighbors. */
+.academic-home .publications-list:not(:has(details[open])) {
+    grid-auto-rows: 1fr;
 }
 
 .academic-home .publication-item {
-    flex-direction: row-reverse;
-    align-items: flex-start;
-    gap: 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "venue links" "title title" "authors authors";
+    align-items: center;
+    gap: 8px 16px;
     min-width: 0;
-    padding: var(--gap);
+    padding: 18px 22px;
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: 12px;
     background: var(--entry);
     box-shadow: none;
     transition: none;
@@ -333,15 +342,11 @@
     object-fit: contain;
 }
 
-.academic-home .publication-content {
-    gap: 0;
-    min-width: 0;
-}
-
 .academic-home .publication-venue {
-    gap: 8px;
-    margin: 0 0 10px;
-    font-size: 13px;
+    grid-area: venue;
+    gap: 10px;
+    margin: 0;
+    font-size: 14px;
     line-height: 1.5;
 }
 
@@ -360,11 +365,54 @@
 }
 
 .academic-home .publication-title {
-    margin: 0 0 8px;
-    font-size: 21px;
+    grid-area: title;
+    margin: 0;
+    font-size: clamp(17px, 2.1vw, 21px);
     line-height: 1.4;
     letter-spacing: -.012em;
     overflow-wrap: break-word;
+}
+
+.paper-short-title, .author-short, .author-etc,
+.paper-details:not([open]) .more-author,
+.paper-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.paper-details:not([open]) .more-author ~ .author-etc {
+    display: inline;
+    white-space: nowrap;
+}
+
+.paper-details {
+    grid-area: authors;
+}
+
+.paper-details summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    list-style: none;
+    min-height: 28px;
+}
+
+.paper-toggle {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    color: var(--secondary);
+    font: 500 14px/1.4 var(--site-sans);
+}
+
+.paper-details[open] .paper-toggle svg {
+    transform: rotate(180deg);
+}
+
+.paper-details summary:hover .paper-toggle,
+.paper-details summary:focus-visible .paper-toggle {
+    color: var(--primary);
 }
 
 .academic-home .publication-title a {
@@ -398,19 +446,26 @@
 .academic-home .publication-authors sup {
     margin-left: 1px;
     font-size: .7em;
+    line-height: 0;
 }
 
 .academic-home .publication-description {
-    margin: 10px 0 0;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--home-rule);
+    margin: 14px 0 0;
     font-size: 15px;
     line-height: 1.6;
 }
 
 .academic-home .publication-links {
+    grid-area: links;
     align-items: center;
     justify-content: flex-start;
     gap: 8px;
-    margin-top: 16px;
+    margin: 0;
 }
 
 .academic-home .pub-link {
@@ -425,6 +480,17 @@
 
 .academic-home .pub-link:hover {
     transform: none;
+}
+
+/* Keep a readable title on narrow screens. Details restores the full text. */
+@media (max-width: 860px) {
+    .publication-item:not(:has(details[open])) .publication-title:has(.paper-short-title) .paper-full-title {
+        display: none;
+    }
+
+    .publication-item:not(:has(details[open])) .paper-short-title {
+        display: inline;
+    }
 }
 
 /* Education and experience */
@@ -544,11 +610,31 @@
     text-decoration-color: currentColor;
 }
 
-@media (min-width: 641px) and (max-width: 920px) {
+@media (min-width: 785px) and (max-width: 999px) {
     #experience .career-entry:not(:has(.career-mentor)) .career-body {
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
+    }
+}
+
+@media (max-width: 1070px) {
+    #experience .career-entry {
+        padding-inline: 14px;
+    }
+
+    #experience .career-body {
+        gap: 10px;
+    }
+
+    #experience .career-body p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 784px) {
+    #experience .career-entry {
+        flex-basis: 100%;
     }
 }
 
@@ -559,7 +645,7 @@
     margin: 0 auto;
 }
 
-.academic-home :is(a, button):focus-visible {
+.academic-home :is(a, button, summary):focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
 }
@@ -673,11 +759,22 @@
         display: none;
     }
 
-    /* Figure above the text. */
     .academic-home .publication-item {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "venue" "title" "authors" "links";
+        gap: 6px;
+        padding: 16px;
+    }
+
+    .academic-home .publication-description {
         flex-direction: column;
-        gap: 14px;
-        padding: 18px;
+        gap: 12px;
+        margin: 4px 0 10px;
+    }
+
+    .paper-details summary {
+        min-height: 36px;
+        align-items: center;
     }
 
     .academic-home .publication-image {
@@ -688,7 +785,7 @@
     }
 
     .academic-home .publication-title {
-        font-size: 19px;
+        font-size: 18px;
     }
 
     .academic-home .publication-authors {
@@ -701,7 +798,46 @@
     }
 }
 
-@media (max-width: 340px) {
+@media (max-width: 530px) {
+    .paper-details:not([open]) .author-name,
+    .paper-toggle span {
+        display: none;
+    }
+
+    .paper-details:not([open]) .author-short {
+        display: inline;
+    }
+}
+
+@media (max-width: 380px) {
+    .academic-home .publication-authors {
+        font-size: 14px;
+    }
+
+    #experience .career-logo {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (max-width: 350px) {
+    .author-initial {
+        display: none;
+    }
+
+    #experience .career-entry {
+        padding-inline: 10px;
+    }
+
+    #experience .career-body {
+        gap: 8px;
+    }
+
+    #experience .career-body p {
+        font-size: 13.5px;
+        letter-spacing: -.015em;
+    }
+
     /* Keep all six icons on one line with 44px tap targets. */
     .academic-home .mobile-social .social-icons a {
         padding-inline: 9px;

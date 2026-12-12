@@ -92,78 +92,83 @@
         {{- end }}
       {{- end }}
       {{- $venueLabel := .Params.abbr | default "" }}
-      {{- /* Spell the venue out only when it says more than the badge does. */}}
-      {{- $venueName := "" }}
-      {{- if and .Params.venue (ne (lower .Params.venue) (lower $venueLabel)) }}
-        {{- $venueName = .Params.venue }}
-      {{- end }}
       {{- $preview := .Params.preview }}
       <article class="publication-item">
-        {{- if $preview }}
-        {{- $image := "" }}
-        {{- if $previewPage }}
-          {{- $image = $previewPage.Resources.GetMatch $preview }}
-        {{- end }}
-        <div class="publication-image">
-          {{- if $image }}
-          <img src="{{ $image.RelPermalink }}" alt="" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" decoding="async">
-          {{- else }}
-          <img src="{{ "images/" | absURL }}{{ $preview }}" alt="" loading="lazy" decoding="async">
+        <p class="publication-venue">
+          {{- if $venueLabel }}
+          <span class="venue-badge{{ if eq .Params.publication_kind "preprint" }} default{{ end }}" title="{{ .Params.venue }}">{{ $venueLabel }}{{ with .Params.year }} {{ . }}{{ end }}</span>
           {{- end }}
-        </div>
-        {{- end }}
-        <div class="publication-content">
-          <p class="publication-venue">
-            {{- if $venueLabel }}
-            <span class="venue-badge{{ if eq .Params.publication_kind "preprint" }} default{{ end }}">{{ $venueLabel }}{{ with .Params.year }} {{ . }}{{ end }}</span>
+          {{- with .Params.award }}<span class="venue-badge award">{{ . }}</span>{{ end }}
+          {{- with .Params.topics }}<span>{{ index . 0 }}</span>{{ end }}
+        </p>
+        <h3 class="publication-title">
+          {{- if $paperURL }}<a href="{{ $paperURL }}" target="_blank" rel="noopener noreferrer" title="{{ .Title }}" aria-label="{{ .Title }}">{{ end -}}
+          <span class="paper-full-title">{{ .Title }}</span>
+          {{- with .Params.short_title }}<span class="paper-short-title">{{ . }}</span>{{ end -}}
+          {{- if $paperURL }}</a>{{ end -}}
+        </h3>
+        <details class="paper-details">
+          <summary>
+            <span class="publication-authors">
+              {{- $authors := .Params.authors }}
+              {{- $equal := .Params.equal_contributors | default slice }}
+              {{- $corresponding := .Params.corresponding_authors | default slice }}
+              {{- range $i, $name := $authors }}
+              {{- $self := eq $name $profile.nameInPub -}}
+              <span class="publication-author{{ if and (ge $i 3) (not $self) }} more-author{{ end }}">
+                {{- if $self }}<strong>{{ $name }}</strong>
+                {{- else if lt $i 3 -}}
+                  <span class="author-name">{{ $name }}</span>
+                  {{- $parts := split $name " " -}}
+                  <span class="author-short">{{ if gt (len $parts) 1 }}<span class="author-initial">{{ substr $name 0 1 }}. </span>{{ end }}{{ index (last 1 $parts) 0 }}</span>
+                {{- else }}{{ $name }}{{ end -}}
+                {{- if in $equal $name }}<sup>*</sup>{{ end -}}
+                {{- if in $corresponding $name }}<sup>✉</sup>{{ end -}}
+                {{- if lt (add $i 1) (len $authors) }},{{ end -}}
+              </span>{{ if lt (add $i 1) (len $authors) }}{{ " " }}{{ end }}
+              {{- end -}}
+              <i class="author-etc">et al.</i>
+            </span>
+            <span class="paper-toggle">
+              <span>Details</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
+            </span>
+          </summary>
+          {{- if or .Content $preview }}
+          <div class="publication-description">
+            {{- with .Content }}<div>{{ . }}</div>{{ end }}
+            {{- if $preview }}
+            {{- $image := "" }}
+            {{- if $previewPage }}
+              {{- $image = $previewPage.Resources.GetMatch $preview }}
             {{- end }}
-            {{- with .Params.award }}
-            <span class="venue-badge award">{{ . }}</span>
-            {{- end }}
-            {{- with $venueName }}
-            <span class="publication-venue-name">{{ . }}</span>
-            {{- end }}
-          </p>
-          <h3 class="publication-title">
-            {{- if $paperURL }}
-            <a href="{{ $paperURL }}" target="_blank" rel="noopener noreferrer">{{ .Title }}</a>
-            {{- else }}
-            {{ .Title }}
-            {{- end }}
-          </h3>
-          <p class="publication-authors">
-            {{- $authors := .Params.authors }}
-            {{- $equalContributors := .Params.equal_contributors | default slice }}
-            {{- $correspondingAuthors := .Params.corresponding_authors | default slice }}
-            {{- range $index, $author := $authors }}
-              <span class="publication-author">
-              {{- if eq $author $profile.nameInPub }}<strong>{{ $author }}</strong>{{- else }}{{ $author }}{{- end }}
-              {{- if in $equalContributors $author }}<sup>*</sup>{{ end }}
-              {{- if in $correspondingAuthors $author }}<sup>✉</sup>{{ end -}}
-              </span>
-              {{- if ne (add $index 1) (len $authors) }}, {{ end }}
-            {{- end }}
-          </p>
-          {{- with .Content }}
-          <div class="publication-description">{{ . }}</div>
-          {{- end }}
-          <div class="publication-links">
-            {{- if $paperURL }}
-            <a href="{{ $paperURL }}" class="pub-link" target="_blank" rel="noopener noreferrer">{{ if $isArxiv }}arXiv{{ else }}Paper{{ end }}</a>
-            {{- end }}
-            {{- with $pdfURL }}
-            <a href="{{ . }}" class="pub-link" target="_blank" rel="noopener noreferrer">PDF</a>
-            {{- end }}
-            {{- with .Params.poster }}
-            <a href="{{ . }}" class="pub-link" target="_blank" rel="noopener noreferrer">Poster</a>
-            {{- end }}
-            {{- with .Params.code }}
-            <a href="{{ . }}" class="pub-link" target="_blank" rel="noopener noreferrer">Code</a>
-            {{- end }}
-            {{- with .Params.website }}
-            <a href="{{ . }}" class="pub-link" target="_blank" rel="noopener noreferrer">Website</a>
+            <div class="publication-image">
+              {{- if $image }}
+              <img src="{{ $image.RelPermalink }}" alt="" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" decoding="async">
+              {{- else }}
+              <img src="{{ "images/" | absURL }}{{ $preview }}" alt="" loading="lazy" decoding="async">
+              {{- end }}
+            </div>
             {{- end }}
           </div>
+          {{- end }}
+        </details>
+        <div class="publication-links">
+          {{- if $paperURL }}
+          <a href="{{ $paperURL }}" class="pub-link" target="_blank" rel="noopener noreferrer">{{ if $isArxiv }}arXiv{{ else }}Paper{{ end }}</a>
+          {{- end }}
+          {{- with $pdfURL }}
+          <a href="{{ . }}" class="pub-link" target="_blank" rel="noopener noreferrer">PDF</a>
+          {{- end }}
+          {{- with .Params.poster }}
+          <a href="{{ . }}" class="pub-link" target="_blank" rel="noopener noreferrer">Poster</a>
+          {{- end }}
+          {{- with .Params.code }}
+          <a href="{{ . }}" class="pub-link" target="_blank" rel="noopener noreferrer">Code</a>
+          {{- end }}
+          {{- with .Params.website }}
+          <a href="{{ . }}" class="pub-link" target="_blank" rel="noopener noreferrer">Website</a>
+          {{- end }}
         </div>
       </article>
       {{- end }}
