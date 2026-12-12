@@ -7,7 +7,7 @@ theme: [PaperMod-academic-patch, hugo-PaperMod]
 
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  description: "Jiwen Jiang is an AI researcher on Baidu’s pretraining team. Research interests include hyperparameter transfer, hardware–software co-design, and agentic RL."
+  description: "Jiwen Jiang’s research interests include hyperparameter transfer, hardware–software co-design, and agentic reinforcement learning."
   author: Jiwen Jiang
   # author: ["Me", "You"] # multiple authors
 
