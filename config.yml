@@ -50,20 +50,38 @@ params:
     email: "1546631808@qq.com"
     education:
       - period: "2023–2026"
-        description: "Master, Institute of Automation, Chinese Academy of Sciences, Beijing."
+        institution: "Institute of Automation, Chinese Academy of Sciences"
+        degree: "Master’s"
+        city: "Beijing"
+        logo: casia.jpg
       - period: "2019–2023"
-        description: "Bachelor, Nanjing University, Nanjing."
+        institution: "Nanjing University"
+        degree: "Bachelor’s"
+        city: "Nanjing"
+        logo: nju.png
     experience:
       - period: "2025–2026"
-        description: "Li Auto, MindGPT & MindVLA"
+        institution: "Li Auto"
+        logo: li-auto.svg
+        description: "MindGPT & MindVLA"
       - period: "2025–2026"
-        description: "Meituan, RL Infra & Algorithms"
+        institution: "Meituan"
+        logo: meituan-logo.png
+        description: "RL Infra & Algorithms"
       - period: "2025–2026"
-        description: "AMD, LLM & MLLM Inference Acceleration"
+        institution: "AMD"
+        logo: amd.svg
+        description: "LLM & MLLM Inference Acceleration"
       - period: "2025–2026"
-        description: "SJTU, SFT & RL Algorithms, with [Prof. Ying Wen](https://yingwen.io/en/)"
+        institution: "SJTU"
+        logo: sjtu.png
+        description: "SFT & RL Algorithms"
+        mentor: "[Prof. Ying Wen](https://yingwen.io/en/)"
       - period: "2025–2026"
-        description: "HKUST(GZ), Pretrain & Infra, with [Prof. Lei Chen](https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/CHEN-Lei/leichen)"
+        institution: "HKUST(GZ)"
+        logo: hkust-gz.png
+        description: "Pretrain & Infra"
+        mentor: "[Prof. Lei Chen](https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/CHEN-Lei/leichen)"
     #######################
 
   # Visitor map shown at the bottom of the home page. It is loaded after the

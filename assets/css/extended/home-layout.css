@@ -428,31 +428,128 @@
 }
 
 /* Education and experience */
-.academic-home .experience-item:last-child {
-    border-bottom: 0;
+.academic-home .experience-section .section-heading {
+    margin-bottom: 18px;
 }
 
-.academic-home .experience-item {
-    align-items: baseline;
-    gap: 20px;
-    padding: 9px 0;
-    border-bottom-color: var(--home-rule);
-}
-
-.academic-home .experience-description {
+.career-list {
+    --academic-blue: #206493;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
     margin: 0;
-    font-size: 16px;
-    line-height: 1.6;
+    padding: 0;
+    list-style: none;
 }
 
-.academic-home .experience-period {
-    flex: 0 0 auto;
-    width: auto;
+.dark .career-list {
+    --academic-blue: #94c9ef;
+}
+
+.career-entry {
+    flex: 1 1 28%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 17px;
+    padding: 18px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    min-width: 0;
+}
+
+#education .career-entry {
+    flex-basis: 45%;
+    padding: 20px 22px;
+    background: linear-gradient(112deg, #498ed114, transparent 80%), var(--entry);
+}
+
+#education .career-entry:nth-child(even) {
+    background: linear-gradient(112deg, #9657c114, transparent 80%), var(--entry);
+}
+
+.career-meta, .career-body, .career-degree, .career-period, .career-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.career-meta {
+    justify-content: space-between;
+}
+
+.career-degree {
+    color: var(--academic-blue);
+    font: 600 15px/1.4 var(--site-sans);
+}
+
+.career-period {
     color: var(--secondary);
-    font-size: 14px;
-    font-weight: 400;
+    font: 500 14px/1.4 var(--site-sans);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+}
+
+.career-body {
+    flex: 1;
+    gap: 14px;
+}
+
+.career-logo {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    padding: 6px;
+    border-radius: 10px;
+    object-fit: contain;
+    background: white;
+    border: 1px solid rgb(0 0 0 / 7%);
+}
+
+#education .career-logo {
+    width: 64px;
+    height: 64px;
+    padding: 8px;
+}
+
+.career-entry h3 {
+    margin: 0 0 3px;
+    font: 550 19px/1.3 var(--site-serif);
+    text-wrap: balance;
+}
+
+.career-body p {
+    color: color-mix(in srgb, var(--content) 28%, var(--secondary));
+    font: 400 15px/1.45 var(--site-sans);
+    text-wrap: pretty;
+}
+
+.career-location {
+    gap: 4px;
+}
+
+.career-mentor {
+    white-space: nowrap;
+}
+
+.career-mentor a {
+    color: var(--academic-blue);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 3px;
+}
+
+.career-mentor a:hover {
+    text-decoration-color: currentColor;
+}
+
+@media (min-width: 641px) and (max-width: 920px) {
+    #experience .career-entry:not(:has(.career-mentor)) .career-body {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
 }
 
 /* Visitor map: stays collapsed until the widget arrives. */
@@ -523,16 +620,31 @@
         font-size: 23px;
     }
 
-    .academic-home .experience-item {
-        gap: 14px;
+    .career-list {
+        gap: 12px;
     }
 
-    .academic-home .experience-period {
-        font-size: 13px;
+    #education .career-entry, .career-entry {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .career-entry h3 {
+        font-size: 18px;
+    }
+
+    #education .career-logo {
+        width: 52px;
+        height: 52px;
+        padding: 6px;
     }
 }
 
 @media (max-width: 640px) {
+    #education .career-entry, .career-entry {
+        flex-basis: 100%;
+    }
+
     .news-event {
         grid-template-columns: var(--news-marker) 1fr;
         column-gap: 12px;

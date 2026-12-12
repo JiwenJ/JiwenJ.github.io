@@ -171,40 +171,10 @@
   </section>
   {{- end }}
 
-  {{- if $profile.education }}
-  <section id="education" class="experience-section">
-    <h2>Education</h2>
-    <div class="experience-list">
-      {{- range $profile.education }}
-      <div class="experience-item">
-        <div class="experience-details">
-          {{- if .description }}
-          <p class="experience-description">{{ .description | markdownify }}</p>
-          {{- end }}
-        </div>
-        <div class="experience-period">{{ .period }}</div>
-      </div>
-      {{- end }}
-    </div>
-  </section>
-  {{- end }}
-
-  {{- if $profile.experience }}
-  <section id="experience" class="experience-section">
-    <h2>Experience</h2>
-    <div class="experience-list">
-      {{- range $profile.experience }}
-      <div class="experience-item">
-        <div class="experience-details">
-          {{- if .description }}
-          <p class="experience-description">{{ .description | markdownify }}</p>
-          {{- end }}
-        </div>
-        <div class="experience-period">{{ .period }}</div>
-      </div>
-      {{- end }}
-    </div>
-  </section>
+  {{- range $id := slice "education" "experience" }}
+    {{- with index $profile $id }}
+      {{- partial "profile_history.html" (dict "id" $id "entries" .) }}
+    {{- end }}
   {{- end }}
 
   {{- /* Visitor map. The widget script is added only after the window load
