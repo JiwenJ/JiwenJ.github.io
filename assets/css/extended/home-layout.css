@@ -324,6 +324,8 @@
 
 /* Paper figures are drawn on white, so show them whole on a white tile. */
 .academic-home .publication-image {
+    position: relative;
+    cursor: zoom-in;
     flex: 0 0 240px;
     align-self: flex-start;
     width: 240px;
@@ -340,6 +342,88 @@
     height: 100%;
     border-radius: 0;
     object-fit: contain;
+}
+
+.figure-hint {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 25px;
+    height: 25px;
+    padding: 4px;
+    border-radius: 50%;
+    background: rgb(30 30 32 / 75%);
+    color: #fff;
+    pointer-events: none;
+}
+
+.publication-image:is(:hover, :focus-visible) .figure-hint {
+    background: #206493;
+}
+
+html:has(.paper-viewer[open]) {
+    overflow: hidden;
+}
+
+.paper-viewer {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--entry);
+    color: var(--primary);
+    max-width: 94vw;
+    max-height: 94dvh;
+}
+
+.paper-viewer::backdrop {
+    background: rgb(8 12 18 / 78%);
+    backdrop-filter: blur(4px);
+}
+
+.figure-controls {
+    display: flex;
+    align-items: center;
+    padding: 2px 6px;
+}
+
+.figure-close {
+    margin-inline-start: auto;
+}
+
+.figure-controls button:not([hidden]) {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: 10px;
+    font: 500 15px var(--site-sans);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.figure-controls button:hover {
+    background: var(--code-bg);
+}
+
+.figure-scroll {
+    overflow: auto;
+    overscroll-behavior: contain;
+    max-height: calc(94dvh - 48px);
+    background: #fff;
+}
+
+.paper-viewer .figure-scroll img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 94vw;
+    max-height: calc(94dvh - 48px);
+}
+
+.paper-viewer.actual-size .figure-scroll img {
+    max-width: none;
+    max-height: none;
 }
 
 .academic-home .publication-venue {
@@ -400,6 +484,8 @@
 
 .paper-toggle {
     display: inline-flex;
+    flex: none;
+    white-space: nowrap;
     gap: 4px;
     align-items: center;
     color: var(--secondary);

@@ -142,13 +142,15 @@
             {{- if $previewPage }}
               {{- $image = $previewPage.Resources.GetMatch $preview }}
             {{- end }}
-            <div class="publication-image">
-              {{- if $image }}
-              <img src="{{ $image.RelPermalink }}" alt="" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" decoding="async">
-              {{- else }}
-              <img src="{{ "images/" | absURL }}{{ $preview }}" alt="" loading="lazy" decoding="async">
-              {{- end }}
-            </div>
+            {{- $src := printf "images/%s" $preview | relURL }}
+            {{- with $image }}{{ $src = .RelPermalink }}{{ end }}
+            <a class="publication-image" href="{{ $src }}" target="_blank" rel="noopener noreferrer"
+               aria-label="Enlarge figure for {{ .Params.short_title | default .Title }}" title="Enlarge figure">
+              <img src="{{ $src }}" alt="{{ .Params.preview_alt | default .Title }}"{{ with $image }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} loading="lazy" decoding="async">
+              <svg class="figure-hint" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>
+              </svg>
+            </a>
             {{- end }}
           </div>
           {{- end }}
@@ -173,6 +175,19 @@
       </article>
       {{- end }}
     </div>
+    <dialog class="paper-viewer" aria-label="Enlarged paper figure">
+      <div class="figure-controls">
+        <button type="button" class="figure-size">Actual size</button>
+        <button type="button" class="figure-close" aria-label="Close figure" autofocus>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="figure-scroll" tabindex="0"><img alt=""></div>
+    </dialog>
+    {{- with resources.Get "js/paper-viewer.js" }}
+      {{- $script := . | minify | fingerprint }}
+    <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous"></script>
+    {{- end }}
   </section>
   {{- end }}
 
