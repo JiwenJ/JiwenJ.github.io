@@ -63,7 +63,7 @@ params:
       - period: "2025–2026"
         institution: "Li Auto"
         logo: li-auto.svg
-        description: "MindGPT & MindVLA"
+        description: "Pretrain Algorithms"
       - period: "2025–2026"
         institution: "Meituan"
         logo: meituan-logo.png
