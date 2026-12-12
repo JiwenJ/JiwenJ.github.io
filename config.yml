@@ -7,7 +7,7 @@ theme: [PaperMod-academic-patch, hugo-PaperMod]
 
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  description: "Jiwen Jiang's academic homepage: LLM hardware co-design, agentic RL, and efficient LLM inference."
+  description: "Jiwen Jiang is an AI researcher on Baidu’s pretraining team. Research interests include hyperparameter transfer, hardware–software co-design, and agentic RL."
   author: Jiwen Jiang
   # author: ["Me", "You"] # multiple authors
 
@@ -46,7 +46,7 @@ params:
     title: "Jiwen Jiang"
     nameInPub: "Jiwen Jiang"
     subtitle: "AI Researcher"
-    affiliation: "Institute of Automation, Chinese Academy of Sciences"
+    affiliation: "Pretraining Team, Baidu"
     email: "1546631808@qq.com"
     education:
       - period: "2023–2026"
