@@ -1,0 +1,21 @@
+{{- /* News entries have no page of their own. Link to each item in the timeline. */ -}}
+{{- $archive := (.OutputFormats.Get "html").Permalink -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ .Title }} on {{ site.Title }}</title>
+    <link>{{ $archive }}</link>
+    <description>News from {{ site.Params.author }}</description>
+    <atom:link href="{{ (.OutputFormats.Get "rss").Permalink }}" rel="self" type="application/rss+xml"/>
+    {{- range .RegularPages.ByDate.Reverse }}
+    {{- $url := printf "%s#%s" $archive .File.ContentBaseName }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ $url }}</link>
+      <guid>{{ $url }}</guid>
+      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <description>{{ .Content | html }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

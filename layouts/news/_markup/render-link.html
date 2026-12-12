@@ -1,0 +1,10 @@
+{{- $variant := in (slice "FP8" "BF16") .PlainText -}}
+<a href="{{ .Destination | safeURL }}"
+  {{- if strings.HasPrefix .Destination "http" }} target="_blank" rel="noopener noreferrer"{{ end }}
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- if $variant }} class="news-variant" aria-label="{{ .Title | default .PlainText }}"{{ end }}>
+  {{- .Text | safeHTML -}}
+  {{- if $variant -}}
+  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg>
+  {{- end -}}
+</a>{{- /* Do not leave a space before punctuation following the link. */ -}}

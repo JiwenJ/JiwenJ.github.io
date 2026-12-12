@@ -1,0 +1,25 @@
+<ol class="news-timeline" role="list">
+  {{- range . }}
+  <li class="news-event" id="{{ .File.ContentBaseName }}">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+    <span class="news-marker" aria-hidden="true">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        {{- if eq .Params.icon "model" }}
+        <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>
+        {{- else if eq .Params.icon "notes" }}
+        <path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7"/>
+        <path d="m17.5 3.5 3 3M9 18l-3 0.5.5-3.5L18.3 3.2a2.12 2.12 0 0 1 3 3L9 18Z"/>
+        {{- else if eq .Params.icon "work" }}
+        <rect x="2" y="7" width="20" height="14" rx="2"/>
+        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12a26 26 0 0 0 20 0M12 13v3"/>
+        {{- else if eq .Params.icon "paper" }}
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 12h8m-8 4h6"/>
+        {{- else }}
+        <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+        {{- end }}
+      </svg>
+    </span>
+    <div class="news-copy">{{ .Content }}</div>
+  </li>
+  {{- end }}
+</ol>

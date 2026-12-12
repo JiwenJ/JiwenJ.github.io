@@ -90,6 +90,9 @@ params:
     - name: xiaohongshu
       title: Xiaohongshu
       url: "https://www.xiaohongshu.com/user/profile/63ead83e0000000026005257"
+    - name: x
+      title: X
+      url: "https://x.com/JiwenJiang0126"
     # - name: orcid
     #   title: ORCID
     #   url: "https://orcid.org/0000-0000-0000-0000"
