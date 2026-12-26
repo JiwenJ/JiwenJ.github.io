@@ -10,20 +10,6 @@ categories: ["MLsys"]
 ShowToc: true
 ---
 
-<ul>
-<li><strong>Table</strong>
-<ul>
-<li><a href="#books">Books</a></li>
-<li><a href="#courses">Courses</a></li>
-<li><a href="#documentation">Documentation</a></li>
-<li><a href="#blogs">Blogs</a></li>
-<li><a href="#faculty">Faculty</a></li>
-<li><a href="#misc">Misc</a></li>
-</ul>
-</li>
-</ul>
-<hr>
-
 <h3 id="books">Books</h3>
 <ul>
 <li><a href="https://openmlsys.github.io/index.html" target="_blank" rel="noopener">机器学习系统：设计和实现</a></li>
@@ -43,8 +29,8 @@ ShowToc: true
 <li><a href="https://www.cs.cmu.edu/~15418/" target="_blank" rel="noopener">15-418/15-618: Parallel Computer Architecture and Programming, Fall 2023</a></li>
 <li><a href="https://dlsyscourse.org/lectures/" target="_blank" rel="noopener">10-414/714: Deep Learning Systems</a></li>
 </ul>
-<h3 id="documentation">Documentation</h3>
-<h3 id="blogs">Blogs</h3>
+<span id="documentation"></span>
+<span id="blogs"></span>
 <h3 id="community">Community</h3>
 <ul>
 <li><a href="https://mlsys.stanford.edu/" target="_blank" rel="noopener">Stanford MLSys Seminar</a></li>
@@ -57,8 +43,8 @@ ShowToc: true
 <li>Jeff Dean</li>
 <li>Dan Alistarh</li>
 </ul>
-<h3 id="large-language-model-training">Large Language Model Training</h3>
-<h3 id="large-language-model-inference">Large Language Model Inference</h3>
+<span id="large-language-model-training"></span>
+<span id="large-language-model-inference"></span>
 <h3 id="reference">Reference</h3>
 <ul>
 <li><a href="https://deconx.cn/blog/2024/01/01/mlsys#cuda" target="_blank" rel="noopener">ML system 入坑指南 </a></li>

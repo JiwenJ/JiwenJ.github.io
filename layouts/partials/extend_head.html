@@ -1,5 +1,10 @@
 <link rel="preload" href="{{ "fonts/source-serif-4/source-serif-4-latin-opsz-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" href="{{ "fonts/source-sans-3/SourceSans3VF-Upright.woff2" | relURL }}" as="font" type="font/woff2" crossorigin="anonymous">
+<noscript><style>
+  @media (prefers-color-scheme: dark) {
+    :root { --accent-ink: #8aceff; --path-color: #ffb66d; }
+  }
+</style></noscript>
 
 {{- if and .IsPage (.Param "comments") (not .Draft) }}
 {{- /* Discussions created from localhost should always link back to the public post. */}}
@@ -23,10 +28,10 @@
   {{- end }}
 {{- end }}
 
-{{- /* MathJax is loaded only where TeX is rendered: posts with `math: true`, and lists
-       (blog, tags, publications) whose entries have a mathTitle or mathSummary. */ -}}
+{{- /* The blog index uses Unicode. Articles, tag lists and publications
+       still typeset their TeX where needed. */ -}}
 {{- $mathEnabled := and .IsPage .Params.math -}}
-{{- if in (slice "section" "term") .Kind -}}
+{{- if and (in (slice "section" "term") .Kind) (ne .Section "blog") -}}
   {{- range .RegularPages -}}
     {{- if or .Params.mathTitle .Params.mathSummary }}{{ $mathEnabled = true }}{{ end -}}
   {{- end -}}

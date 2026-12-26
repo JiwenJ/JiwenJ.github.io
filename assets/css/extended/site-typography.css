@@ -86,7 +86,30 @@
     --blog-sans: var(--site-sans);
     --blog-mono: var(--site-mono);
     --font-family: var(--site-sans);
+    --accent-ink: #155e9b;
+    --path-color: #cf641d;
+    --primary: #182437;
+    --secondary: #546477;
+    --content: #263446;
+    --tertiary: #d8e0e8;
+    --border: #dfe6ee;
+    --code-bg: #f2f5f8;
 }
+
+.list { background: #f8fafc; }
+body.dark {
+    --primary: #eff3fa;
+    --secondary: #a1afc0;
+    --content: #d2dbe7;
+    --tertiary: #303c4d;
+    --border: #2a3546;
+    --theme: #10161f;
+    --entry: #18212d;
+    --code-bg: #202b3a;
+    --accent-ink: #8aceff;
+    --path-color: #ffb66d;
+}
+body.dark.list { background: var(--theme); }
 
 body {
     font-family: var(--site-serif);
@@ -122,6 +145,66 @@ code, pre, kbd, samp {
     font-family: var(--site-serif);
     font-weight: 500;
     letter-spacing: -0.035em;
+}
+
+.header .nav {
+    min-height: 72px;
+    align-items: center;
+    padding-inline: var(--gap);
+    gap: 16px;
+    line-height: 1.4;
+}
+.header .logo { display: contents; }
+.header .logo > a {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+    font-weight: 550;
+    font-size: 22px;
+}
+.header .logo a svg {
+    width: 33px;
+    height: 33px;
+    color: var(--accent-ink);
+    transform: none;
+    margin-inline-end: 10px;
+}
+.header #menu, .header .logo-switches { margin: 0; }
+.header #menu a {
+    padding-block: 12px;
+    color: var(--secondary);
+    font-weight: 500;
+}
+.header #menu a:hover, .header #menu .active {
+    color: var(--primary);
+}
+.header #menu .active,
+body:has(.blog-post) .header #menu a[title="Blog"] span {
+    border-bottom: 2px solid var(--accent-ink);
+    padding-bottom: 5px;
+    color: var(--primary);
+    font-weight: 700;
+}
+.header .logo-switches { order: 2; }
+:where(.header) #theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin: 0 -5px 0 0;
+    color: var(--secondary);
+    border-radius: 50%;
+}
+.header #theme-toggle:hover { background: var(--border); color: var(--primary); }
+.header :is(a, button):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -1px; }
+@media (max-width: 768px) {
+    .header .nav { gap: 12px; min-height: 62px; }
+}
+@media (max-width: 510px) {
+    .header .logo > a { font-size: 0; }
+    .header .logo a svg { margin: 0; width: 30px; height: 30px; }
+    .header #menu a { font-size: 15px; }
+    .header .nav { gap: 6px; }
 }
 
 /* The menu item of the current page is bold. Every item reserves the width of

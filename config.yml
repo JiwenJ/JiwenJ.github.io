@@ -1,7 +1,7 @@
 # If your site is in 'https', then make sure your base url isn't written using 'http' otherwise your sitemap would
 # contain http (as opposeed to https) URLs. This would affect Google indexing of your URLs.
 baseURL: "https://jiwenj.github.io/"
-title: Jiwen's Website
+title: Jiwen Jiang
 copyright: "© [JiwenJ](https://github.com/JiwenJ) & Contributors"
 theme: [PaperMod-academic-patch, hugo-PaperMod]
 
@@ -148,7 +148,16 @@ params:
   #   Text: "Suggest Changes" # edit text
   #   appendFilePath: true # to append file path to Edit link
 
-  # label:
+  label:
+    text: "Jiwen Jiang"
+    iconSVG: >-
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+          <path d="M3 19C10 19 14 13 16 5M3 25C14 25 20 16 22 5M5 31C18 31 26 19 28 5"/>
+          <path d="M15 34C26 30 31 21 33 12" opacity=".5"/>
+        </g>
+        <circle cx="22.5" cy="22.6" r="3.5" fill="var(--path-color)"/>
+      </svg>
   # iconSVG: '<svg xmlns="http://www.w3.org/2000/svg" height="25" viewBox="0 -960 960 960" fill="currentColor"><path d="M320-240h320v-80H320v80Zm0-160h320v-80H320v80ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm280-520v-200H240v640h480v-440H520ZM240-800v200-200 640-640Z"/></svg>'
   # text: "Home"
   # icon: icon.png

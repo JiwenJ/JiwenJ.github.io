@@ -10,22 +10,6 @@ categories: ["CUDA"]
 ShowToc: true
 ---
 
-<hr>
-
-<ul>
-<li><strong>Table</strong>
-<ul>
-<li><a href="#books">Books</a></li>
-<li><a href="#courses">Courses</a></li>
-<li><a href="#documentation">Documentation</a></li>
-<li><a href="#blogs">Blogs</a></li>
-<li><a href="#faculty">Faculty</a></li>
-<li><a href="#misc">Misc</a></li>
-</ul>
-</li>
-</ul>
-<hr>
-
 <h3 id="books">Books</h3>
 <ul>
 <li>《通用图形处理器设计》</li>

@@ -10,23 +10,7 @@ categories: ["Dissys"]
 ShowToc: true
 ---
 
-<hr>
-
-<ul>
-<li><strong>Table</strong>
-<ul>
-<li><a href="#books">Books</a></li>
-<li><a href="#courses">Courses</a></li>
-<li><a href="#documentation">Documentation</a></li>
-<li><a href="#blogs">Blogs</a></li>
-<li><a href="#faculty">Faculty</a></li>
-<li><a href="#misc">Misc</a></li>
-</ul>
-</li>
-</ul>
-<hr>
-
-<h3 id="books">Books</h3>
+<span id="books"></span>
 <h3 id="courses">Courses</h3>
 <ul>
 <li><a href="https://pdos.csail.mit.edu/6.824/schedule.html" target="_blank" rel="noopener">MIT 6.824</a></li>
@@ -36,15 +20,15 @@ ShowToc: true
 <li>Cam, <a href="https://www.cl.cam.ac.uk/teaching/2324/ConcDisSys/" target="_blank" rel="noopener">Concurrent and Distributed Systems</a> <a href="https://www.youtube.com/playlist?list=PLeKd45zvjcDFUEv_ohr_HdUFe97RItdiB" target="_blank" rel="noopener">[Video,2021]</a></li>
 <li>Cam, <a href="https://www.cl.cam.ac.uk/teaching/2324/MSP/" target="_blank" rel="noopener">Multicore Semantics and Programming</a></li>
 </ul>
-<h3 id="documentation">Documentation</h3>
-<h3 id="blogs">Blogs</h3>
-<h3 id="community">Community</h3>
+<span id="documentation"></span>
+<span id="blogs"></span>
+<span id="community"></span>
 <h3 id="faculty">Faculty</h3>
 <ul>
 <li><a href="https://users.soe.ucsc.edu/~lkuper/" target="_blank" rel="noopener">Lindsey Kuper</a></li>
 <li><a href="https://timharris.uk/" target="_blank" rel="noopener">Tim Harris</a></li>
 </ul>
-<h3 id="misc">Misc</h3>
+<span id="misc"></span>
 <h3 id="reference">Reference</h3>
 <ul>
 <li><a href="https://github.com/search?q=NJU&#43;dissys&amp;type=repositories&amp;s=updated&amp;o=desc" target="_blank" rel="noopener">NJU Dissys Reference in GitHub </a></li>

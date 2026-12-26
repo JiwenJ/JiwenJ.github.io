@@ -1,0 +1,33 @@
+<div class="landscape" hidden>
+  <button type="button" class="landscape-open" title="Explore the loss surface" aria-label="Explore the loss surface" aria-haspopup="dialog" aria-controls="optimizer-demo">
+    <canvas width="560" height="250" aria-hidden="true"></canvas>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" aria-hidden="true">
+      <path d="M3 7V3h4m2 0h4v4M3 9v4h4m2 0h4V9"/>
+    </svg>
+  </button>
+  {{ partial "trajectory_controls.html" . }}
+</div>
+<dialog id="optimizer-demo" class="landscape landscape-dialog" aria-labelledby="demo-title">
+  <header>
+    <h2 id="demo-title">Optimizer paths</h2>
+    <form method="dialog">
+      <button type="submit" aria-label="Close optimizer demo" autofocus>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+  </header>
+  <p>Follow 100 steps from the same starting point on a two-dimensional example. Switch methods or drag the slider to inspect a step.</p>
+  <canvas width="560" height="250" role="img" aria-label="A path descending through a curved valley"></canvas>
+  {{ partial "trajectory_controls.html" . }}
+  <div class="step-readout">
+    <label for="trajectory-step">Step <span data-step>100</span> / 100</label>
+    <span>Loss <span data-loss></span></span>
+  </div>
+  <input id="trajectory-step" type="range" min="0" max="100" value="100">
+  <div class="loss-function">
+    <p>L(x, y) = 0.15(x − 0.98)² + (y − 0.58 sin(1.9x))²</p>
+    <p data-settings></p>
+  </div>
+</dialog>
+{{- $script := resources.Get "js/loss-landscape.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous"></script>

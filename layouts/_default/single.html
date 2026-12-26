@@ -39,6 +39,9 @@
           {{- if $author }}<span class="post-meta-separator" aria-hidden="true">·</span>{{ end }}
           <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format (default ":date_long" site.Params.DateFormat) }}</time>
         {{- end }}
+        {{- if .Param "ShowReadingTime" }}
+        <span class="reading-time">{{ if eq $ui.lang "zh-CN" }}约 {{ .ReadingTime }} 分钟{{ else }}{{ .ReadingTime }} min read{{ end }}</span>
+        {{- end }}
         {{- if site.Params.blogEngagement.enabled }}
           {{- partial "blog_engagement.html" (dict "page" . "mode" "meta") }}
         {{- end }}

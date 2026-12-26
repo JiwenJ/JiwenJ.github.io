@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" aria-hidden="true" focusable="false"
+     fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="color:var(--figure-ink,currentColor)">
+  {{- /* Project progressively wider feature lattices onto three parallel planes. */ -}}
+  <g transform="translate(0 80)">
+    <path stroke-dasharray="2 5" opacity=".46" d="M19-13 192-27M19 32 192 67M67-32 274-67M67 13 274 27"/>
+    {{- range $plane := slice (dict "x" 42 "k" 1 "dx" 14 "dy" 18) (dict "x" 129 "k" 2 "dx" 12 "dy" 15) (dict "x" 232 "k" 3 "dx" 11 "dy" 13) -}}
+      {{- $n := $plane.k -}}
+      {{- $w := mul $plane.dx $n -}}
+      {{- $h := mul $plane.dy $n -}}
+      {{- if gt $n 1 }}
+    <g transform="translate({{ $plane.x }} 0)">
+      {{- $start := cond (eq $n 2) -87 -103 }}
+      <path stroke-width=".85" opacity=".47" d="
+        {{- range $j := seq (sub 0 $n) $n -}}
+          {{- $y := mul $j $plane.dy -}}
+          M{{ $start }} 0L-{{ $w }} {{ add $y (mul $n 5) }}M{{ $start }} 0L0 {{ $y }}M{{ $start }} 0L{{ $w }} {{ sub $y (mul $n 5) }}
+        {{- end }}"/>
+    </g>
+      {{- end }}
+    {{- $angle := mul (div 180 math.Pi) (math.Atan (div -5.0 $plane.dx)) }}
+    <g transform="translate({{ $plane.x }} 0) skewY({{ printf "%.3f" $angle }})">
+      <rect x="-{{ add $w 7 }}" y="-{{ add $h 7 }}" width="{{ mul 2 (add $w 7) }}" height="{{ mul 2 (add $h 7) }}" fill="var(--figure-paper,var(--entry))" fill-opacity=".72"/>
+      <rect x="-{{ add $w 7 }}" y="-{{ add $h 7 }}" width="{{ mul 2 (add $w 7) }}" height="{{ mul 2 (add $h 7) }}" fill="currentColor" stroke="none" opacity=".08"/>
+      <path stroke-width=".8" opacity=".5" d="
+        {{- range $i := seq (sub 0 $n) $n }}
+          M{{ mul $i $plane.dx }} -{{ $h }}V{{ $h }}M-{{ $w }} {{ mul $i $plane.dy }}H{{ $w }}
+        {{- end }}"/>
+    </g>
+    <g transform="translate({{ $plane.x }} 0)" stroke-width="1.2" fill="var(--figure-paper,var(--entry))">
+      {{- range $i := seq (sub 0 $n) $n }}
+        {{- range $j := seq (sub 0 $n) $n }}
+      <circle cx="{{ mul $i $plane.dx }}" cy="{{ sub (mul $j $plane.dy) (mul $i 5) }}" r="2.5"/>
+        {{- end }}
+      {{- end }}
+    </g>
+    {{- end }}
+    <g style="color:var(--figure-accent,currentColor)" stroke="currentColor">
+      <path d="M42 0H232" stroke-width="2.5"/>
+      <path d="m88-4 6 4-6 4m82-8 6 4-6 4" stroke-width="2"/>
+      {{- range slice 42 129 232 }}
+      <circle cx="{{ . }}" r="9" fill="currentColor" stroke="none" opacity=".22"/>
+      <circle cx="{{ . }}" r="4.2" stroke-width="1.6" fill="currentColor"/>
+      {{- end }}
+    </g>
+  </g>
+</svg>

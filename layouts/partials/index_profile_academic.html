@@ -1,13 +1,9 @@
 {{- $profile := site.Params.profileMode -}}
 <div class="academic-home">
   <div class="profile-section">
-    <div class="profile-content">
-      {{- if $profile.imageUrl }}
-      {{- $avatarSize := $profile.imageWidth | default 200 }}
-      <div class="profile-image" style="width: {{ $avatarSize }}px; height: {{ $avatarSize }}px; border-radius: 50%; overflow: hidden;">
-        <img draggable="false" src="{{ $profile.imageUrl | absURL }}" alt="{{ $profile.imageTitle | default "profile image" }}" title="{{ $profile.imageTitle }}"
-            width="{{ $avatarSize }}" style="width: 100%; height: 100%; object-fit: cover; object-position: center 28%; display: block;" />
-      </div>
+    <div class="profile-identity">
+      {{- with $profile.imageUrl }}
+      <img class="profile-portrait" src="{{ . | absURL }}" alt="{{ $profile.imageTitle }}" width="200" height="200" fetchpriority="high">
       {{- end }}
 
       <div class="profile-info">
@@ -21,14 +17,39 @@
         {{- if $profile.email }}
         <p class="profile-email">
           <a href="mailto:{{ $profile.email }}">{{ $profile.email }}</a>
+          <button type="button" aria-label="Copy email address" title="Copy email address" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1"/>
+            </svg>
+          </button>
+          <span role="status"></span>
         </p>
+        <script>
+          (() => {
+            const email = document.querySelector(".profile-email");
+            if (!navigator.clipboard?.writeText) return;
+            const copy = email.querySelector("button");
+            const status = email.querySelector("[role=status]");
+            let timer;
+            copy.hidden = false;
+            copy.addEventListener("click", async () => {
+              clearTimeout(timer);
+              try {
+                await navigator.clipboard.writeText(email.querySelector("a").textContent.trim());
+                status.textContent = "Copied";
+              } catch {
+                window.getSelection().selectAllChildren(email.querySelector("a"));
+                status.textContent = "Address selected";
+              }
+              timer = setTimeout(() => { status.textContent = ""; }, 1800);
+            });
+          })();
+        </script>
         {{- end }}
-        {{- partial "social_icons.html" (dict) -}}
       </div>
-    </div>
-    <div class="mobile-social">
       {{- partial "social_icons.html" (dict) -}}
     </div>
+    {{- partial "loss_landscape.html" . }}
   </div>
 
   <div class="content-wrapper">
@@ -37,7 +58,14 @@
   {{- $about := site.GetPage "about" }}
   {{- if $about }}
   <section id="about" class="about-section">
-    <h2>About Me</h2>
+    <div class="section-heading">
+      <h2>About Me</h2>
+      <nav class="profile-shortcuts" aria-label="Profile shortcuts">
+        <a href="#publications">Papers <span aria-hidden="true">↓</span></a>
+        <a href="#experience">Experience <span aria-hidden="true">↓</span></a>
+        <a href="#research-notes">Research notes <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
     <div class="about-content">
       {{- if not ($about.Param "disableAnchoredHeadings") }}
       {{- partial "anchored_headings.html" $about.Content -}}
@@ -47,22 +75,25 @@
   {{- end }}
 
   {{- with site.GetPage "news" }}
-  {{- $news := .RegularPages.ByDate.Reverse }}
-  {{- $limit := 3 }}
-  {{- if $news }}
-  <section id="news" class="news-section" aria-labelledby="news-heading">
+  {{- with .RegularPages.ByDate.Reverse }}
+  <section id="news" class="news-section">
     <h2 id="news-heading">Latest News</h2>
-    {{- partial "news_timeline.html" (first $limit $news) }}
-    {{- with after $limit $news }}
-    <details class="news-archive">
-      <summary>
-        <span class="news-expand">Show all {{ len $news }}</span>
-        <span class="news-collapse">Show less</span>
-        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
-      </summary>
+    <div class="news-scroll" role="region" aria-labelledby="news-heading" tabindex="0">
       {{- partial "news_timeline.html" . }}
-    </details>
-    {{- end }}
+    </div>
+    <script>
+      // Fit the first three entries even when line wrapping or web fonts change.
+      (() => {
+        const viewport = document.querySelector("#news .news-scroll");
+        const rows = viewport.querySelectorAll(".news-event");
+        if (rows.length <= 3 || !window.ResizeObserver) return;
+        const resize = new ResizeObserver(() => {
+          const height = rows[2].getBoundingClientRect().bottom - rows[0].getBoundingClientRect().top;
+          viewport.style.setProperty("--news-height", Math.ceil(height) + "px");
+        });
+        for (const row of Array.from(rows).slice(0, 3)) resize.observe(row);
+      })();
+    </script>
   </section>
   {{- end }}
   {{- end }}
@@ -190,6 +221,8 @@
     {{- end }}
   </section>
   {{- end }}
+
+  {{- partial "featured_notes.html" . }}
 
   {{- range $id := slice "education" "experience" }}
     {{- with index $profile $id }}

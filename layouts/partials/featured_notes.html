@@ -1,0 +1,21 @@
+{{- with site.GetPage "blog" }}
+<section class="featured-notes" id="research-notes">
+  <div class="section-heading">
+    <h2>Research notes</h2>
+    <a class="full-list-link" href="{{ .RelPermalink }}">Blog <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="note-grid">
+    {{- range .RegularPages.ByDate.Reverse }}
+      {{- $page := . }}
+      {{- with index hugo.Data.notes .File.ContentBaseName }}
+      <a class="note-tile" href="{{ $page.RelPermalink }}" hreflang="zh-CN">
+        {{ partial "note_figure.html" .figure }}
+        <h3>{{ .title }} <span aria-hidden="true">↗</span></h3>
+        <p>{{ .blurb }}</p>
+        <span class="note-meta" lang="en">{{ $page.ReadingTime }} min read <span aria-hidden="true">·</span> 中文</span>
+      </a>
+      {{- end }}
+    {{- end }}
+  </div>
+</section>
+{{- end }}

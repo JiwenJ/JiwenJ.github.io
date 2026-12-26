@@ -13,52 +13,219 @@
     --home-rule: var(--border);
 }
 
-/* Profile */
+/* Profile and interactive optimization figure */
 .academic-home .profile-section {
-    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 47%;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 34px;
     padding: 8px 0 32px;
     border-bottom-color: var(--home-rule);
 }
 
-.academic-home .profile-content {
+.profile-identity {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px clamp(20px, 2.5vw, 32px);
     align-items: center;
-    gap: 32px;
 }
 
-.academic-home .profile-info {
-    min-width: 0;
+.profile-portrait {
+    grid-row: 1 / 3;
+    width: clamp(132px, 15vw, 176px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 28%;
+    padding: 4px;
+    border: 1px solid var(--tertiary);
+    border-radius: 50%;
 }
 
 .academic-home .profile-info h1.profile-name {
-    margin: 0 0 8px;
-    font-size: 38px;
-    line-height: 1.2;
-    letter-spacing: -.03em;
+    margin: 0 0 10px;
+    font-size: clamp(32px, 4.4vw, 49px);
+    line-height: 1.08;
+    letter-spacing: -.048em;
+}
+
+.academic-home .profile-info h2.profile-position,
+.academic-home .profile-info h3.profile-affiliation {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 450;
+    line-height: 1.45;
+    letter-spacing: 0;
 }
 
 .academic-home .profile-info h2.profile-position {
-    margin: 0 0 2px;
-    font-size: 18px;
-    line-height: 1.5;
-    letter-spacing: 0;
-}
-
-.academic-home .profile-info h3.profile-affiliation {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.5;
-    letter-spacing: 0;
+    color: var(--accent-ink);
+    font-weight: 600;
 }
 
 .academic-home .profile-email {
-    margin: 10px 0 4px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    margin-top: 6px;
     font-size: 15px;
     line-height: 1.5;
 }
+.profile-email button:not([hidden]) {
+    display: grid;
+    place-items: center;
+    color: var(--secondary);
+    width: 32px;
+    height: 32px;
+}
+.profile-email button:hover { color: var(--accent-ink); }
+.profile-email [role=status]:not(:empty) {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: var(--theme);
+    font-size: 13px;
+    white-space: nowrap;
+    z-index: 2;
+}
 
-/* Icons carry 10px of padding; pull the row back so it lines up with the text. */
-.academic-home .profile-info .social-icons {
-    margin-left: -10px;
+.profile-identity .social-icons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-inline-start: -10px;
+}
+.profile-identity .social-icons a:hover {
+    color: var(--accent-ink);
+    transform: translateY(-2px);
+}
+.profile-identity .social-icons a svg {
+    width: 23px;
+    height: 23px;
+}
+
+.landscape {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    align-self: center;
+    background: radial-gradient(ellipse 55% 53% at 51% 47%, color-mix(in srgb, var(--accent-ink) 8%, transparent), transparent);
+}
+.landscape canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 560 / 250;
+}
+.trajectory-controls, .landscape [role=group], .landscape button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.trajectory-controls {
+    gap: 8px;
+    margin-top: -4px;
+}
+.landscape [role=group] {
+    gap: 2px;
+}
+.landscape button {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.3;
+    min-height: 34px;
+    font-weight: 500;
+    color: var(--secondary);
+}
+.landscape button:not(.landscape-open):is([aria-pressed=true], :hover) {
+    color: var(--accent-ink);
+    background: color-mix(in srgb, var(--accent-ink) 10%, transparent);
+}
+.landscape .trajectory-replay {
+    width: 34px;
+    padding: 0;
+}
+.landscape .landscape-open {
+    position: relative;
+    padding: 0;
+    width: 100%;
+    cursor: zoom-in;
+}
+.landscape-open svg {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    color: var(--secondary);
+}
+.landscape-open:hover svg { color: var(--accent-ink); }
+html:has(#optimizer-demo[open]) { overflow: hidden; }
+.landscape-dialog {
+    width: min(720px, 94vw);
+    max-height: 92dvh;
+    margin: auto;
+    padding: clamp(16px, 3vw, 30px);
+    color: var(--primary);
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font: 400 16px/1.5 var(--site-sans);
+}
+.landscape-dialog::backdrop {
+    background: rgb(8 12 18 / 75%);
+    backdrop-filter: blur(4px);
+}
+.landscape-dialog header, .step-readout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.landscape-dialog h2 {
+    font-size: 26px;
+    font-weight: 500;
+}
+.landscape-dialog p { color: var(--secondary); }
+.landscape-dialog canvas { margin-block: 12px; }
+.step-readout {
+    margin-top: 16px;
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+}
+.landscape-dialog input {
+    width: 100%;
+    height: 26px;
+    accent-color: var(--accent-ink);
+    cursor: pointer;
+}
+.landscape-dialog input:focus-visible { outline: 2px solid var(--accent-ink); }
+.loss-function {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.65;
+}
+.loss-function p:first-child { color: var(--primary); font-family: var(--site-serif); font-size: 16px; }
+@media (prefers-reduced-motion: reduce) {
+    .landscape .trajectory-replay { display: none; }
+}
+.profile-shortcuts {
+    display: flex;
+    gap: 18px;
+    font: 500 15px/1.5 var(--site-sans);
+}
+.profile-shortcuts a {
+    white-space: nowrap;
+    color: var(--accent-ink);
+}
+.profile-shortcuts a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 /* Sections */
@@ -109,53 +276,65 @@
 
 .academic-home .about-section .about-content p {
     margin: 0 0 14px;
+    text-wrap: pretty;
+}
+@media (min-width: 1024px) {
+    .academic-home .about-section .about-content p {
+        font-size: 16.5px;
+        letter-spacing: -.012em;
+    }
+}
+.academic-home .about-content h3 {
+    line-height: 1.6;
+    text-wrap: balance;
 }
 
 .academic-home .about-section .about-content p:last-child {
     margin-bottom: 0;
 }
 
-/* The disclosure stays alongside the heading as the timeline grows. */
-.academic-home .news-section {
-    position: relative;
+/* Constrain only the homepage timeline. The archive and print view stay full length. */
+@media screen {
+    .news-scroll {
+        --news-edge: 6px;
+        max-height: min(calc(var(--news-height, 16rem) + 2 * var(--news-edge)), 65vh);
+        overflow-y: auto;
+        scroll-padding-block: var(--news-edge);
+        padding-inline-end: 12px;
+    }
+
+    .news-scroll .news-timeline {
+        padding-block: var(--news-edge);
+    }
 }
 
-.academic-home .news-section h2 {
-    padding-inline-end: 6em;
+.news-scroll:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 4px;
 }
 
-.news-archive summary {
-    position: absolute;
-    inset: -4px 0 auto auto;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 44px;
-    font-family: var(--site-sans);
-    font-size: 14px;
-    font-weight: 500;
-    list-style: none;
-    cursor: pointer;
+/* Keep the scroll affordance visible even on systems with overlay scrollbars. */
+.academic-home .news-scroll::-webkit-scrollbar {
+    width: 5px;
+    background: color-mix(in srgb, var(--secondary) 10%, transparent);
+    border-radius: 5px;
 }
 
-.news-archive summary::-webkit-details-marker,
-.news-archive:not([open]) .news-collapse,
-.news-archive[open] .news-expand {
-    display: none;
+.news-scroll::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--secondary) 64%, transparent);
+    border: 0;
+    border-radius: 5px;
 }
 
-.news-archive[open] summary svg {
-    transform: rotate(180deg);
+.news-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary);
 }
 
-.news-archive summary:hover span {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.news-archive summary:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
+@supports not selector(::-webkit-scrollbar) {
+    .news-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: var(--secondary) transparent;
+    }
 }
 
 /* Shared by the homepage and the full News page. */
@@ -216,18 +395,13 @@
     background: var(--news-tint);
 }
 
-.news-event:not(:last-child) .news-marker::after,
-.news-section:has(.news-archive[open]) > .news-timeline .news-event:last-child .news-marker::after {
+.news-event:not(:last-child) .news-marker::after {
     content: "";
     position: absolute;
     top: var(--news-marker);
     bottom: calc(-1 * var(--news-gap));
     width: 1px;
     background: var(--news-rule);
-}
-
-.news-archive .news-timeline {
-    padding-top: var(--news-gap);
 }
 
 .news-copy {
@@ -740,6 +914,12 @@ html:has(.paper-viewer[open]) {
     outline-offset: 3px;
 }
 
+@media (min-width:769px) and (max-width: 940px) {
+    .profile-identity { gap: 4px 14px; }
+    .profile-portrait { width: 120px; }
+    .profile-identity .social-icons a { padding-inline: 8px; }
+}
+
 @media (max-width: 768px) {
     /* .main already pads the page; do not pad it twice. */
     .main .academic-home {
@@ -747,45 +927,43 @@ html:has(.paper-viewer[open]) {
     }
 
     .academic-home .profile-section {
-        margin-bottom: 32px;
-        padding: 4px 0 20px;
+        grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+        gap: 10px;
+        margin-bottom: 26px;
+        padding: 0 0 22px;
     }
-
-    .academic-home .profile-content {
-        flex-wrap: wrap;
-        gap: 16px;
+    .profile-identity {
+        column-gap: 16px;
     }
-
-    .academic-home .profile-info {
-        flex: 1 1 0;
-        overflow-wrap: anywhere;
+    .profile-portrait {
+        grid-row: 1;
+        width: 106px;
+        padding: 3px;
     }
-
-    .academic-home .profile-image {
-        max-height: 120px;
+    .profile-identity .social-icons {
+        grid-column: 1 / -1;
+        margin-inline: 0;
+        justify-content: center;
     }
-
     .academic-home .profile-info h1.profile-name {
-        margin-bottom: 4px;
-        font-size: 27px;
+        font-size: 31px;
+        margin: 0 0 6px;
     }
-
-    .academic-home .profile-info h2.profile-position {
-        font-size: 16px;
+    .academic-home .profile-info h2.profile-position,
+    .academic-home .profile-info h3.profile-affiliation, .academic-home .profile-email {
+        font-size: 15px;
     }
-
-    .academic-home .profile-info h3.profile-affiliation {
-        font-size: 14px;
-        line-height: 1.4;
-    }
-
     .academic-home .profile-email {
-        margin: 6px 0 0;
-        font-size: 14px;
+        margin-top: 6px;
     }
-
-    .academic-home .mobile-social {
-        margin-top: 10px;
+    .landscape button {
+        font-size: 13px;
+        padding-inline: 7px;
+        min-height: 36px;
+    }
+    .profile-shortcuts {
+        gap: 12px;
+        font-size: 14px;
     }
 
     .academic-home :is(.about-section, .news-section, .selected-publications, .experience-section) {
@@ -814,6 +992,30 @@ html:has(.paper-viewer[open]) {
         height: 52px;
         padding: 6px;
     }
+}
+
+@media (max-width: 575px) {
+    .academic-home .profile-section {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .profile-identity {
+        grid-template-columns: auto minmax(0, max-content);
+        justify-content: center;
+    }
+    .profile-portrait { width: clamp(86px, 27vw, 116px); }
+    .landscape:not(dialog) { max-width: 355px; justify-self: center; }
+    .trajectory-controls { margin-top: -6px; }
+    .landscape button { min-height: 40px; padding-inline: 10px; }
+    .profile-shortcuts { gap: 18px; }
+    .profile-shortcuts a { padding-block: 5px; }
+    .academic-home #about .section-heading { flex-direction: column; }
+}
+@media (max-width: 360px) {
+    .profile-identity { column-gap: 12px; }
+    .academic-home .profile-info h1.profile-name { font-size: 28px; }
+    .academic-home .profile-email { font-size: 14px; }
+    .profile-shortcuts { gap: 10px; }
 }
 
 @media (max-width: 640px) {
@@ -926,10 +1128,5 @@ html:has(.paper-viewer[open]) {
     #experience .career-body p {
         font-size: 13.5px;
         letter-spacing: -.015em;
-    }
-
-    /* Keep all six icons on one line with 44px tap targets. */
-    .academic-home .mobile-social .social-icons a {
-        padding-inline: 9px;
     }
 }

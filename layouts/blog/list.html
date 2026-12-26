@@ -1,0 +1,61 @@
+{{- define "main" }}
+{{- $posts := .RegularPages.ByDate.Reverse }}
+{{- $notes := where $posts "Params.categories" "intersect" (slice "Deep Learning") }}
+{{- $library := complement $notes $posts }}
+<div class="writing-index">
+  <header class="writing-title">
+    <h1>{{ .Title }}</h1>
+    {{- with .OutputFormats.Get "rss" }}
+    <a href="{{ .RelPermalink }}" class="writing-feed" aria-label="Subscribe to the blog RSS feed">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
+      </svg>RSS
+    </a>
+    {{- end }}
+  </header>
+  {{- with .Content }}<div class="post-content">{{ . }}</div>{{ end }}
+  <nav class="writing-jumps" aria-label="Blog sections">
+    {{- if $notes }}<a href="#notes">Research notes <span>{{ len $notes }}</span></a>{{ end }}
+    {{- if $library }}<a href="#resources">Resources <span>{{ len $library }}</span></a>{{ end }}
+  </nav>
+  {{- with $notes }}
+  <section id="notes" aria-label="Research notes">
+    {{- range . }}
+    {{- $note := index hugo.Data.notes .File.ContentBaseName }}
+    <article class="writing-note">
+      {{- with $note }}{{ partial "note_figure.html" .figure }}{{ end }}
+      <div class="writing-body">
+        <div class="note-meta">
+          {{- with $note }}<span class="note-topic">{{ .title }}</span>{{ end }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+          {{- if site.Params.ShowReadingTime }}<span>{{ .ReadingTime }} min read</span>{{ end }}
+          {{- if .Draft }}<span>Draft</span>{{ end }}
+          {{- partial "blog_engagement.html" (dict "page" . "mode" "list") }}
+        </div>
+        <h2><a class="writing-link" href="{{ .RelPermalink }}"{{ if .Params.isCJKLanguage }} lang="zh-CN"{{ end }}>{{ .Title }}</a></h2>
+        {{- if not (.Param "hideSummary") }}
+        <p{{ if .Params.isCJKLanguage }} lang="zh-CN"{{ end }}>{{ .Summary | plainify | htmlUnescape }}</p>
+        {{- end }}
+      </div>
+      <span class="writing-arrow" aria-hidden="true">↗</span>
+    </article>
+    {{- end }}
+  </section>
+  {{- end }}
+  {{- with $library }}
+  <section id="resources">
+    <h2>Resources</h2>
+    {{- range . }}
+    <article class="writing-resource">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+      <h3><a class="writing-link" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} (Draft){{ end }}</h3>
+      {{- partial "blog_engagement.html" (dict "page" . "mode" "list") }}
+      {{- if site.Params.ShowReadingTime }}<span class="resource-time">{{ .ReadingTime }} min read</span>{{ end }}
+      <span class="writing-arrow" aria-hidden="true">↗</span>
+    </article>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>
+{{- partial "blog_engagement_script.html" . }}
+{{- end }}

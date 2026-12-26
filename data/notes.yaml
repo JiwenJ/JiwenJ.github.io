@@ -1,0 +1,13 @@
+# Short English introductions for the illustrated notes on the homepage.
+lr-schedules:
+  figure: schedules
+  title: Learning rate schedules
+  blurb: How did DP and AIR compare across three paired MuonH training runs?
+hyperball:
+  figure: hyperball
+  title: Hyperball geometry
+  blurb: How far do weights rotate when their norm stays fixed?
+mup:
+  figure: mup
+  title: Hyperparameter transfer
+  blurb: Which learning rates carry over when a network gets wider?
