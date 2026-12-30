@@ -1,0 +1,59 @@
+{{- $css := resources.Get "css/mup-transfer.css" | minify | fingerprint -}}
+{{- $js := resources.Get "js/mup-transfer.js" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<figure id="mup-transfer" class="mup-transfer" aria-label="从公开的学习率扫描中读取验证损失">
+  <div class="mt-panel">
+    <div class="mt-controls" hidden>
+      <div class="mt-tabs" role="group" aria-label="论文中的两组扫描">
+        <button type="button" data-study="width" aria-pressed="true">改变宽度</button>
+        <button type="button" data-study="steps" aria-pressed="false">改变训练步数</button>
+      </div>
+      <select aria-label="纵轴" data-y>
+        <option value="loss">验证损失</option>
+        <option value="gap">超出各自最低值</option>
+      </select>
+    </div>
+    <div class="mt-heading">
+      <span data-description></span>
+      <select aria-label="随机种子" data-seed hidden>
+        <option value="mean">3 个种子均值</option>
+        <option value="42">种子 42</option><option value="123">种子 123</option><option value="456">种子 456</option>
+      </select>
+    </div>
+    <div class="mt-plot" hidden>
+      <svg role="img" aria-label="验证损失与基准学习率，数据见下表"></svg>
+      <div class="mt-buttons" role="group" aria-label="选择基准学习率"></div>
+      <div class="mt-axis">基准学习率 η（点选任一档）</div>
+      <div class="mt-values" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    {{/* Progressive enhancement. The published cells below are the only data source for the plot. */}}
+    <details class="mt-source" open>
+      <summary>论文原表数据 · WikiText-103 验证损失</summary>
+      <table data-values="width">
+        <caption>表 23 · GTGT，16 层，2 万步，单个种子</caption>
+        <thead><tr><th>宽度 ∖ η</th><th>0.3</th><th>1.0</th><th>3.0</th></tr></thead>
+        <tbody>
+          <tr><th>256</th><td>3.732</td><td>3.708</td><td>3.785</td></tr>
+          <tr><th>512</th><td>3.575</td><td>3.556</td><td>3.587</td></tr>
+          <tr><th>1024</th><td>3.488</td><td>3.450</td><td>3.501</td></tr>
+        </tbody>
+      </table>
+      <table data-values="steps">
+        <caption>表 17 · MHMH，宽度 2048，1.24B 参数</caption>
+        <thead><tr><th>步数 / 种子</th><th>0.5</th><th>0.7</th><th>1.0</th><th>1.5</th><th>2.0</th></tr></thead>
+        <tbody>
+          <tr data-seed="mean"><th>2 万 / 均值</th><td>–</td><td>3.236</td><td>3.228</td><td>3.517</td><td>3.568</td></tr>
+          <tr data-seed="mean"><th>6 万 / 均值</th><td>3.283</td><td>3.258</td><td>3.220</td><td>3.290</td><td>–</td></tr>
+          <tr data-seed="42"><th>2 万 / 42</th><td>–</td><td>3.234</td><td>3.223</td><td>3.636</td><td>3.661</td></tr>
+          <tr data-seed="42"><th>6 万 / 42</th><td>3.290</td><td>3.260</td><td>3.215</td><td>3.315</td><td>–</td></tr>
+          <tr data-seed="123"><th>2 万 / 123</th><td>–</td><td>3.237</td><td>3.231</td><td>3.415</td><td>3.563</td></tr>
+          <tr data-seed="123"><th>6 万 / 123</th><td>3.284</td><td>3.257</td><td>3.227</td><td>3.301</td><td>–</td></tr>
+          <tr data-seed="456"><th>2 万 / 456</th><td>–</td><td>3.238</td><td>3.229</td><td>3.500</td><td>3.481</td></tr>
+          <tr data-seed="456"><th>6 万 / 456</th><td>3.275</td><td>3.256</td><td>3.220</td><td>3.254</td><td>–</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+  <figcaption><p>数据来自 Seo 等人的<a href="https://arxiv.org/html/2610.01172v2#A3.T23">表 23</a>和<a href="https://arxiv.org/html/2610.01172v2#A3.T17">表 17</a>。两组架构不同，均采用 AdamW 和论文中的 naïve μP。横轴按候选值等距排列，连线只标示趋势。下方列出验证损失和它与该行最低值的差。“–”表示论文没有测这一档。</p></figcaption>
+</figure>
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

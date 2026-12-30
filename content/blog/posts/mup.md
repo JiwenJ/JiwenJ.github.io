@@ -2,11 +2,12 @@
 title: "μP：前身、原理与后续发展"
 mathTitle: '$\mu\mathrm{P}$：前身、原理与后续发展'
 date: "2026-10-25T18:28:00+08:00"
+lastmod: "2026-12-30"
 author: ["Jiwen Jiang"]
 description: "最大更新参数化的理论背景、尺度规则与超参数迁移。"
 mathDescription: '$\mu\mathrm{P}$ 的理论背景、尺度规则与超参数迁移。'
-summary: "μP 的初始化与学习率缩放、可复现的 MLP 实验，以及深度、优化器和 MoE 中的扩展。"
-mathSummary: '$\mu\mathrm{P}$ 的初始化与学习率缩放、可复现的 MLP 实验，以及深度、优化器和 MoE 中的扩展。'
+summary: "从初始化推导 μP 的更新规则。用交互图比较逐层缩放、学习率迁移的代价，以及共享权重对深度缩放的影响。"
+mathSummary: '从初始化推导 $\mu\mathrm{P}$ 的更新规则。用交互图比较逐层缩放、学习率迁移的代价，以及共享权重对深度缩放的影响。'
 tags: ["μP", "Initialization", "NTK", "Mean Field"]
 categories: ["Deep Learning"]
 draft: false
@@ -107,10 +108,10 @@ references:
     url: "https://proceedings.mlr.press/v306/lee26ai.html"
   - id: 17
     key: "mlodozeniec2025completedhyperparametertransfermodules"
-    title: "Completed Hyperparameter Transfer across Modules, Width, Depth, Batch and Duration"
+    title: "Completed Hyperparameter Transfer across Modules, Width, Depth, Batch & Duration"
     authors: "Bruno Mlodozeniec et al."
-    source: "arXiv:2512.22382, 2025"
-    url: "https://arxiv.org/abs/2512.22382"
+    source: "ICLR 2026 · arXiv:2512.22382v2"
+    url: "https://arxiv.org/abs/2512.22382v2"
   - id: 18
     key: "chickering2026gqamupmaximalparameterizationupdate"
     title: "GQA-μP: The maximal parameterization update for grouped query attention"
@@ -224,11 +225,89 @@ references:
     authors: "Microsoft Research"
     source: "原作者代码与文档"
     url: "https://github.com/microsoft/mup"
+  - id: 36
+    key: "seo2026hybridlrtransfer"
+    title: "Learning Rate Transfer for Hybrid Transformer-SSM Architectures"
+    authors: "Jimin Seo et al."
+    source: "arXiv:2610.01172v2, 2026"
+    url: "https://arxiv.org/abs/2610.01172v2"
+  - id: 37
+    key: "mekhzoum2026uniformtransfer"
+    title: "Learning Rate Transfer via Uniform Convergence in Smooth Nonlinear μP MLPs"
+    mathTitle: 'Learning Rate Transfer via Uniform Convergence in Smooth Nonlinear $\mu\mathrm{P}$ MLPs'
+    authors: "Hamza Mekhzoum"
+    source: "TMLR 2026"
+    url: "https://openreview.net/forum?id=0fyjoOFW9k"
+  - id: 38
+    key: "wen2026fasttransfer"
+    title: "On fast hyperparameter transfer across width and training horizon"
+    authors: "Garrett G. Wen et al."
+    source: "arXiv:2612.01449, 2026"
+    url: "https://arxiv.org/abs/2612.01449"
+  - id: 39
+    key: "yao2026beyondstability"
+    title: "Beyond Stability: Attention-to-MLP Interaction in Infinite-Depth Transformers"
+    authors: "Zihan Yao, Ruoyu Wu, Tianxiang Gao"
+    source: "arXiv:2612.26055, 2026"
+    url: "https://arxiv.org/abs/2612.26055"
+  - id: 40
+    key: "wang2026loopedtransformers"
+    title: "Loop-μP: Residual Scaling and Hyperparameter Transfer in Looped Transformers"
+    mathTitle: 'Loop-$\mu\mathrm{P}$: Residual Scaling and Hyperparameter Transfer in Looped Transformers'
+    authors: "Shaowen Wang et al."
+    source: "arXiv:2606.18524v3, 2026"
+    url: "https://arxiv.org/abs/2606.18524v3"
+  - id: 41
+    key: "xu2026loopbeyond"
+    title: "Loo-P beyond Language: Scaling Looped Transformers with Structured Residuals"
+    authors: "Yiran Xu et al."
+    source: "arXiv:2611.36567, 2026"
+    url: "https://arxiv.org/abs/2611.36567"
+  - id: 42
+    key: "qiu2026autop"
+    title: "Scaling General Architectures and Optimizers with Automatic Parameterization"
+    authors: "Shikai Qiu et al."
+    source: "arXiv:2612.46437, 2026"
+    url: "https://arxiv.org/abs/2612.46437"
+  - id: 43
+    key: "tarlton2026muoncompletep"
+    title: "Hyperparameter Transfer for Muon under CompleteP: Width, Depth, and Training Length at Small Scale"
+    authors: "Shane Tarlton"
+    source: "arXiv:2612.32809, 2026"
+    url: "https://arxiv.org/abs/2612.32809"
+  - id: 44
+    key: "xiong2026truncate"
+    title: "Truncate or Not? A Scaling Study of Looped Transformers with Truncated Backpropagation"
+    authors: "Xuyuan Xiong et al."
+    source: "arXiv:2610.26030v2, 2026"
+    url: "https://arxiv.org/abs/2610.26030v2"
+  - id: 45
+    key: "alephalpha2026bienenelfemini"
+    title: "Bienenelfe-Mini: A Small Open-Weight Mixture-of-Experts Model"
+    authors: "Aleph Alpha"
+    source: "arXiv:2612.24263, 2026"
+    url: "https://arxiv.org/abs/2612.24263"
+  - id: 46
+    key: "jovanovic2026distp"
+    title: "DistP: Scaling Local-Update Training with Zero-Shot Hyperparameter Transfer"
+    authors: "Andrej Jovanović et al."
+    source: "arXiv:2611.27808, 2026"
+    url: "https://arxiv.org/abs/2611.27808"
+  - id: 47
+    key: "altrock2026maximal"
+    title: "Maximal-update limits of neural networks: Operator representations, sample path regularity and uniform coupling bounds"
+    authors: "Frederick Altrock, Steffen Dereich"
+    source: "arXiv:2612.28452v2, 2026"
+    url: "https://arxiv.org/abs/2612.28452"
 ---
 
 小模型上调好的学习率，换到更宽的网络上往往不再合适。宽度改变了每层参与求和的项数，也改变了梯度对特征的作用。即使初始化时的激活方差相近，训练中的特征更新仍可能随着宽度增大而爆炸或消失。
 
 $\mu\mathrm{P}$（Maximal Update Parametrization，最大更新参数化）通过配套的初始化和更新规则，在稳定性约束下保留不随宽度消失的特征更新。理解这套规则，可以从初始化、神经网络高斯过程（NNGP）、神经正切核（NTK）与均值场的关系入手[^reading]。
+
+假设小模型选出的基准学习率是 1，换到大模型上，最好的候选值变成了 1.5。值得为此重新调参吗？这取决于用 1 和用 1.5 时的损失差。
+
+可以先看三张交互图。把宽度从 64 改到 256，看看[每层的初始化与学习率怎样变化](#mup-width)。再用论文公开的扫描数据[比较不同学习率的损失](#mup-transfer)。最后，看看[48 层各用一次和 12 层重复四次](#mup-loop)有什么区别。
 
 ## 一、$\mu\mathrm{P}$ 的前身
 
@@ -515,7 +594,9 @@ $$
 | 隐藏层 $W_2$ | $\sigma_2/\sqrt n$ | $\eta_2$ | $\eta_2/n$ |
 | 读出层 $W_3$ | $\sigma_3/n$ | $\eta_3/n$ | $\eta_3/n$ |
 
-例如，宽度从 64 增加到 256：初始化标准差分别乘 $1,1/2,1/4$；SGD 学习率分别乘 $4,1,1/4$；Adam 学习率分别乘 $1,1/4,1/4$。这里比较的是同一套参数坐标下的两个模型。
+把宽度从 64 增至 256，读出层的初始化标准差缩小到原来的四分之一。保持这个宽度，切换 SGD 与 Adam，可以看到两者在输入层和隐藏层的学习率上有什么区别。
+
+{{< mup_width >}}
 
 Adam 按梯度的二阶矩归一化更新。在 $\epsilon$ 可忽略、梯度非退化的尺度分析下，归一化后的典型坐标更新为常数量级，实际步幅由学习率决定[^adam]。SGD 中补偿小梯度的输入层 $n$ 倍学习率，因此不能原样用于 Adam。
 
@@ -592,18 +673,54 @@ python3 mup-coordinate-check.py --csv coordinate-check.csv --figure coordinate-c
 
 ### 超参数迁移的验证
 
-Tensor Programs V 将这一思路用于 $\mu$Transfer{{< cite 10 >}}：在较小的模型上搜索超参数，再按照 $\mu\mathrm{P}$ 约定迁移到更宽的目标模型。
+Tensor Programs V 将这一思路用于 $\mu$Transfer{{< cite 10 >}}。在小模型上搜索基准学习率，再按目标宽度换算各参数组的实际学习率。上面的 MLP 只做了单步检查。要判断学习率迁移得好不好，还需要看训练结束时的损失。
 
-验证实现时，固定数据、深度、模块结构、优化器、批量和训练步数，只改变宽度，检查逐层激活、单层直接更新与联合更新的尺度。随后在小宽度上搜索基准学习率，并在较大宽度上复查：每个候选值都按同一套 $\mu\mathrm{P}$ 规则生成参数组学习率，其余训练与评估协议保持一致。
+记候选基准学习率的集合为 $G$，源模型和目标模型的验证损失分别为 $L_s(\eta)$ 和 $L_t(\eta)$。先固定数据、深度、优化器、批量与训练步数，只改变宽度。若小模型选出 $\hat\eta_s$，在大模型上沿用它的**迁移代价**（transfer regret）为
 
-不同宽度的“基准学习率—验证损失”曲线及多个随机种子，可以检验小模型选出的学习率在大模型上是否仍接近最优；不同宽度的损失曲线不必完全重合。
+$$
+R_{s\to t}
+=L_t(\hat\eta_s)-\min_{\eta\in G}L_t(\eta).
+$$
 
-本节的 MLP 实验没有扫描学习率，仅提供部分尺度检查的证据。
+两项损失都在目标模型上读。比如 Seo 等人把门控线性注意力与 Transformer 交替堆叠，在宽度 256、512、1024 上测试三个基准学习率，三个宽度都选中 1.0{{< cite 36 >}}。这里的 1.0 是基准值，按论文约定，宽度 1024 的隐藏矩阵实际学习率为 $1/1024$。
+
+从 256 迁移到 1024，验证损失从 3.708 降到 3.450。这个差值是加宽后的变化。宽度 1024 上，沿用 1.0 和重新搜索都得到 3.450，所以网格内的迁移代价为零。把图的纵轴切到“超出各自最低值”，可以直接比较每条曲线偏离谷底的幅度。
+
+{{< mup_transfer >}}
+
+切到“改变训练步数”，看看同一篇论文中宽度为 2048 的 MHMH 混合模型。基准学习率从 1.0 改到 1.5，三个种子的平均验证损失在 2 万步时增加 $3.517-3.228=0.289$，到 6 万步时增加 $3.290-3.220=0.070$。两次扫描的最佳候选值相同，选偏一档的代价却很不一样。作者在 FineWeb-Edu 上还用 1.0 训练了 249 亿 token，只跑了一个学习率，这一项就无法计算迁移代价{{< cite 36 >}}。
+
+开头的例子出自该文表 18。在固定宽度 1024、训练 2000 步的深度扫描中，48 层和 64 层都选中 1.0。到 128 层，最优候选值变成 1.5，沿用 1.0 只多损失 0.004 nat，约 0.09%。反倒是 96 层选中 0.7，沿用 1.0 多损失 0.043 nat，约 1.06%。这是单个种子的结果。评估这类差距时，还要看更换种子后的波动。
+
+同一篇论文里的混合架构还有一个值得注意的现象。某些激活幅度随宽度而变，没通过作者的 coordinate check，但在 AdamW 下，多个宽度仍选中了同一个基准学习率{{< cite 36 >}}。调试时可以用逐层检查定位异常，最终的迁移代价要从目标模型的损失曲线上读。
+
+<details class="technical-note">
+<summary>为什么两条损失曲线可以不重合？</summary>
+
+设 $\eta_t^*$ 是目标网格中的最优点，$d(\eta)=L_t(\eta)-L_s(\eta)$。如果 $\hat\eta_s$ 在同一网格上使源损失最小，那么 $L_s(\hat\eta_s)\le L_s(\eta_t^*)$。代入定义就得到
+
+$$
+\begin{aligned}
+R_{s\to t}
+&\le d(\hat\eta_s)-d(\eta_t^*)\\
+&\le \max_G d-\min_G d.
+\end{aligned}
+$$
+
+若整条曲线只上下平移，$d$ 是常数，迁移代价恰好为零。若源模型的搜索结果离网格最小损失还差 $\delta_s$，上界再加 $\delta_s$。这个不等式只用到了最小值的定义，对已测网格之外的点没有约束。
+
+把有限网格换成连续区间，就要问误差对哪个变量一致地小。Altrock 和 Dereich 考察的是输入 $x$。在高斯初始化、固定有限计算图和训练步数，以及相应的正则性和宽度比例假设下，他们能在整个紧输入集上同时控制有限宽 $\mu\mathrm{P}$ 网络与极限模型之间的误差{{< cite 47 >}}。要比较两个宽度各自选出的学习率，上面的不等式需要控制的变量则是 $\eta$。
+
+Mekhzoum 证明了一类 $\mu\mathrm{P}$ MLP 的终点损失在紧学习率区间上一致依概率收敛{{< cite 37 >}}。这里固定数据、深度和全批量梯度下降步数，只训练隐藏矩阵，且激活函数及其前两阶导数连续有界。当源宽度和目标宽度都增大、源搜索误差趋于零，迁移代价也依概率趋于零。要让选出的学习率本身收敛到同一个值，论文另假设极限曲线有唯一的内部最小点。
+
+Wen 等人对多项式激活与损失的 MLP 给出了更细的结果{{< cite 38 >}}。在固定训练步数、极限极小点唯一且位于内部、曲率为正和损失波动非退化等条件下，最优学习率相对极限值的偏差为 $O_{\mathbb P}(n^{-1/2})$，相应的局部二次损失代价为 $O_{\mathbb P}(n^{-1})$。直观上，谷底附近的一阶项为零，横向误差要平方才进入损失。论文对训练步数随宽度增长的分析用的是另一个随机特征模型。上面的 ReLU MLP 和后面的 Transformer 都超出了这些定理的直接适用范围。
+
+</details>
 
 
 ## 三、后续发展
 
-$\mu\mathrm{P}$ 的超参数迁移首先在宽度方向展开。深度、模块结构、优化器、专家配置和训练预算的变化，也会影响初始化与更新的尺度。
+若要把一个 12 层的 Transformer 扩到 48 层，既可以增加 36 层新参数，也可以把原来的 12 层重复执行四次。这两种做法的前向计算量相近，同一组权重收到的梯度却不同。先从单个矩阵的更新看起。
 
 ### 谱条件
 
@@ -632,11 +749,34 @@ CompleteP 研究深 Transformer 的计算效率{{< cite 13 >}}。即使基准学
 
 Zheng 等人将谱条件扩展到宽度与深度的联合缩放，在残差块内变换数固定时，分别分析单变换和多变换分支{{< cite 15 >}}。CompleteP for RL 在强化学习的控制任务中考察这种参数化{{< cite 16 >}}。与固定数据集上的监督学习不同，策略更新会改变采样分布，特征学习也随这一过程演化。
 
+再看同一个块内部。把归一化吸收到注意力映射 $A$ 和前馈映射 $M$ 里，一个串行 Transformer 块可以写成
+
+$$
+\begin{aligned}
+h &= x+c_L A(x),\\
+x' &= x+a_L A(x)+b_L M(h).
+\end{aligned}
+$$
+
+通常取 $c_L=a_L$。调小 $a_L$ 能控制沿深度累积的残差，也顺带减小了同一块里 MLP 能看到的注意力输出。Yao 等人用 $M(x+c_L A(x))-M(x)$ 衡量 MLP 读到和没读到注意力输出时的差别{{< cite 39 >}}。在他们的初始化与单步梯度更新分析中，沿用这一绑定时，交互的累积效应在 Depth-$\mu\mathrm{P}$ 和 CompleteP 下都会随深度衰减。把 $c_L$ 单独设为常数量级，在相应的稳定性条件下可以保留交互。即使残差流的尺度稳定，仍然值得检查块内的信息传递。
+
+### 共享权重与循环次数
+
+把共享段中拥有独立参数的层数记为 $L$，整段执行的轮数记为 $R$。若每轮的残差都是同一个向量 $u$，累加后就是 $Ru$。若各轮的残差相互独立、均值为零且二阶矩相同，和的均方根只增长到 $\sqrt R$ 倍。共享权重会让各轮的输出相关，不能直接套用独立求和的估计。
+
+固定宽度，令 $m_L=L/L_0$、$m_R=R/R_0$。Loop-$\mu\mathrm{P}$ 对注意力和前馈分支的残差都乘 $m_R^{-1}m_L^{-1/2}$，隐藏矩阵的 AdamW 学习率只乘 $m_L^{-1/2}$，没有再除以轮数{{< cite 40 >}}。用 12 层、1 轮作基准，48 层各执行一次时，两项倍率都是 $1/2$。换成 12 层执行四轮，残差倍率是 $1/4$，隐藏矩阵学习率保持不变。
+
+Loo-P 沿用 $m_R^{-1}$，把独立层数方向改成 CompleteP 的 $m_L^{-1}$，再用归一化系数分配不同模块和各轮的残差贡献{{< cite 41 >}}。在宽度固定时，它的隐藏矩阵学习率对 $L$ 和 $R$ 都不做修正。
+
+{{< mup_loop >}}
+
+两篇论文迁移的都是**基准**学习率。Wang 等人的图 4 中，$L$ 从 12 增至 48、$R$ 从 1 增至 8，所测组合都选中 $1.25\times10^{-3}$，但 48 层的隐藏矩阵实际用的是 $6.25\times10^{-4}$。Xu 等人在另一套语言模型上测试六组深度和轮次。每组都扫了五档学习率，平均验证损失最低的都是 0.01330{{< cite 40 41 >}}。两个研究使用的数据、结构和搜索网格都有差异，单看这两个结果无法判断哪一个深度指数更好。
+
 ### 模块与注意力
 
 即使总宽度一样，改变注意力头数、KV 共享方式或模块倍率，也会改变参数对特征的作用。一个 Transformer 包含注意力、前馈层、归一化和残差分支，它们未必适合共用同一组倍率。
 
-Mlodozeniec 等人将逐模块调参纳入迁移框架{{< cite 17 >}}，研究学习率、AdamW 参数、权重衰减、初始化和残差乘子在宽度、深度、批量与训练时长变化时如何配合。逐模块迁移由文中的 Transformer 实验支持，批量与时长的规则还依赖随机微分方程（SDE）近似及所用调度。
+Mlodozeniec 等人的 Complete(d)P 把学习率、AdamW 参数、权重衰减、初始化和残差乘子一起纳入逐模块调参{{< cite 17 >}}。他们先在 50M 参数、16 亿 token 上调参，再将逐模块配置与全局配置都迁移到 7.2B 模型。按达到相同损失所需的训练量比较，逐模块配置带来 $1.32\times$ 的加速。这个数字衡量的是训练效率，不能解释成硬件每秒处理的 token 数增加了 32%。其中批量和时长的换算还依赖随机微分方程（SDE）近似及所用调度。
 
 GQA-$\mu\mathrm{P}$ 针对分组查询注意力分析投影结构与参数缩放{{< cite 18 >}}，引入期望算子范数（expected operator norm），处理 KV 头重复形成的秩亏有效投影，并研究不同重复系数之间的学习率迁移。KV 头共享方式带来的差异，无法仅由模型的隐藏宽度描述。
 
@@ -652,6 +792,10 @@ Extending $\mu\mathrm{P}$ 用谱条件为多种优化器推导宽度缩放规则
 
 HyperP 围绕 Frobenius 球面上的 MuonH 优化，研究宽度、深度、token 预算与 MoE 粒度之间的迁移{{< cite 26 >}}。其宽深分析包含近似各向同性、小步长等条件；随 token 预算调整学习率的关系则来自特定模型与预算范围的经验拟合。
 
+同样写作 Muon，最后一步如何归一化也会改变宽度幂次。以 $n\times n$ 的隐藏矩阵为例，若正交化后得到 $Q$，满足 $Q^\top Q=I$，则 $\lVert Q\rVert_F=\sqrt n$，元素的 RMS 为 $1/\sqrt n$。若实现再把 RMS 调到常数，更新方向就多了一个与 $\sqrt n$ 成正比的因子。要保持同一个实际更新，外面的学习率得相应缩小。
+
+Qiu 等人的 AutoP 从训练程序推导缩放指数{{< cite 42 >}}。对循环 Transformer，它得到与 Loo-P 一致的全局残差倍率 $(LR)^{-1}$，其中 $L$ 是独立层数，$R$ 是执行轮数。对 [Hyperball](/blog/posts/hyperball/)，相对学习率还要乘球面半径才得到投影前的步长。作者放宽投影中的一项约束，得到相对学习率按 $1/\sqrt n$ 缩放的规则。在两个残差块的 Transformer 上，宽度从 64 增至 1024，AdamH 的最佳基准学习率保持不变，MuonH 的变化在两倍以内。
+
 ### MoE 与路由学习
 
 MoE 增加了专家数、专家隐藏维度和每个 token 激活的专家数 top-$K$ 等缩放变量。早期的 $\mu$-Parametrization for Mixture of Experts 在固定专家数与 top-$K$、专家隐藏维度随模型宽度同比增长的设定下研究宽度迁移{{< cite 27 >}}。当专家粒度也变化时，这套结果不能直接照搬。
@@ -664,13 +808,31 @@ Why Routers Freeze 在固定专家数的无限宽极限下分析路由饱和、�
 
 小模型训练多少 token，也会影响最优学习率。Zhou 等人考察模型规模、深度、权重衰减和训练 token 总量（token horizon）对最优学习率的影响，并比较拟合与迁移方法{{< cite 32 >}}，报告了所测迁移配方在大规模预训练中的局限。
 
+Tarlton 在采用 CompleteP 的小型 GPT 上把宽度和时长拆开考察{{< cite 43 >}}。隐藏矩阵使用 Muon，更新的 RMS 与 AdamW 匹配。记 $m=n/128$，固定 4 层、1000 步，宽度从 128 增至 1024。按 $1/m$ 调整隐藏矩阵学习率时，复用最窄模型所选基准学习率的最大代价为 0.008 nat，按 $1/\sqrt m$ 调整时为 0.024 nat。表 2 的代价来自最佳候选和相邻两点的局部二次拟合，与前面直接读取网格值的算法略有不同。
+
+现在固定宽度 128，把训练从 1000 步延长到 4000 步。图 5 中拟合得到的 $\log_2\eta^*$ 从 $-5.35$ 降到 $-7.29$，即最优基准学习率降至原来的约四分之一。按宽度换算后，还要单独验证训练时长。文中模型最大只有 59M，长训练的搜索网格也有变化，不能从这两个点推出通用的时长指数。
+
+即使沿用同一种优化器，时长指数也可能需要重估。Xiong 等人把 HyperP 用到循环 Transformer 上，在 60M 和 1B 的模型上重新拟合 MuonH 峰值学习率随 token 数 $D$ 变化的因子 $D^{-\gamma}${{< cite 44 >}}。在这组扫描中，$\gamma=0.40$ 时各组相对拟合最优损失的偏差都在 0.06% 以内，沿用 0.32 时，1B 模型在最长预算上偏高了 0.45%。这是用同一批扫描校准和衡量的拟合误差。
+
 Scaling with Collapse 研究 $\mu\mathrm{P}$ 下不同规模训练损失曲线的近似重合{{< cite 33 >}}。其设置保持学习率日程、每参数 token 数（TPP）和归一化 AdamW 时间尺度一致，将横轴换成训练完成比例，并用最终损失归一化纵轴。这一归一化用于训练诊断与调参早停，曲线重合依赖上述预算和优化设置。
 
 Let's Scale Step by Step 将模型规模迁移与 token-horizon 校准分步应用于采用 Muon 和多头潜在注意力（MLA）的 MoE{{< cite 34 >}}：在激活专家数和每个专家的隐藏维度固定时，联合扩大模型宽度和总专家数，再用经验规律外推更长的训练预算。宽度迁移与训练时长校准是两个步骤，前者的结果不能代替对后者及其组合效果的验证。
 
+Bienenelfe-Mini 则展示了怎样把这两步用到训练中{{< cite 45 >}}。团队在代理模型上扫描学习率和批量，用 $\mu\mathrm{P}$ 修正宽度差异，再把预算关系外推到 3.2T token。之后继续训练 6.8T token 时，他们保持学习率不变，把全局批量扩大四倍。这样的技术报告记录了最终采用的配置。要知道另一档学习率是否更好，仍需目标模型上的对照。
+
+### 批量与局部更新
+
+若每个工作节点先在本地更新若干步，再合并参数，增大全局批量还有两种不同做法。设节点数为 $M$，每个节点的批量为 $b$，则每个本地训练步总共处理 $B=Mb$ 个样本。DistP 将 $\mu\mathrm{P}$ 的迁移规则扩展到这种局部更新训练{{< cite 46 >}}。
+
+固定 token 预算和同步间隔，把 $b$ 或 $M$ 增至四倍，都会使每个节点的更新步数减至四分之一。增大 $b$ 时，本地梯度的噪声标准差近似减半。在论文采用的 Adam SDE 近似下，本地学习率翻倍能同时保持噪声尺度与有效训练时长。若只增加节点，本地每步仍只看 $b$ 个样本，同样翻倍就会放大本地噪声。此时还需要考虑合并更新时使用的外层优化器。
+
 ### 数值精度
 
 u-$\mu\mathrm{P}$ 将最大更新参数化与 Unit Scaling 结合{{< cite 12 >}}，以权重、激活和梯度在初始化时接近单位尺度为目标，协调低精度训练和超参数迁移。这个目标依赖推导缩放因子时的统计假设；论文也观察到，注意力引入的相关性会使部分中间张量在初始化时就偏离单位尺度。因此，它并不保证所有张量从初始化到整个训练过程都严格保持单位方差。
+
+回到开头那个从 1.0 变成 1.5 的例子。知道这两个数，只能说最佳候选值变了。知道沿用 1.0 的代价是 0.004 nat，才可以拿它和不同种子的波动、继续搜索的成本放在一起比较。读一篇迁移论文时，我会先看它固定了哪些量，接着看基准学习率如何换算到每层，最后看目标模型上有没有足以算出这笔代价的对照。
+
+相关论文、代码和阅读材料持续整理在 [Awesome-Initialization 的 $\mu\mathrm{P}$ 专区](https://github.com/JiwenJ/Awesome-Initialization#mup)。
 
 ## 引用本文
 

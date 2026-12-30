@@ -1,0 +1,45 @@
+{{- $style := resources.Get "css/mup-width.css" | minify | fingerprint -}}
+{{- $script := resources.Get "js/mup-width.js" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+<figure id="mup-width" class="mup-width" aria-label="μP 初始化标准差和学习率随宽度的变化">
+  <div class="mw-panel">
+    <div class="mw-header">
+      <span>宽度 64 → <strong data-width>256</strong>（<span data-ratio>4</span> 倍）</span>
+      <div class="mw-options" role="group" aria-label="优化器" hidden>
+        <button type="button" aria-pressed="true">SGD</button>
+        <button type="button" aria-pressed="false">Adam</button>
+      </div>
+    </div>
+    <div class="mw-slider" hidden>
+      <input type="range" min="4" max="10" step="1" value="8" aria-label="目标隐藏层宽度" aria-valuetext="256">
+      <div aria-hidden="true">{{ range slice 16 32 64 128 256 512 1024 }}<span>{{ . }}</span>{{ end }}</div>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <table aria-label="相对宽度 64 的倍率">
+        <thead>
+          <tr><th scope="col">参数</th><th scope="col">初始化标准差</th><th scope="col"><span data-optimizer>SGD</span> 学习率</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">输入层</th>
+            <td data-init="0">1×</td>
+            <td data-sgd="1" data-adam="0" style="--power: 2">4×</td>
+          </tr>
+          <tr>
+            <th scope="row">隐藏层</th>
+            <td data-init="-0.5" style="--power: -1">1/2×</td>
+            <td data-sgd="0" data-adam="-1">1×</td>
+          </tr>
+          <tr>
+            <th scope="row">读出层</th>
+            <td data-init="-1" style="--power: -2">1/4×</td>
+            <td data-sgd="-1" data-adam="-1" style="--power: -2">1/4×</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="mw-summary">切换到 Adam 时，输入层、隐藏层和读出层的学习率依次为基准值的 1 倍、1/4 倍和 1/4 倍。</div>
+    </div>
+  </div>
+  <figcaption><p>以宽度 64 的同一层为基准，固定输入维度和各层常数。中线表示倍率为 1，向右每格翻倍，向左每格减半。学习率按有效权重坐标计算。</p></figcaption>
+</figure>
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>

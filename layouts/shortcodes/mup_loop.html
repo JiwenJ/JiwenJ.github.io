@@ -1,0 +1,48 @@
+{{- $style := resources.Get "css/mup-loop.css" | minify | fingerprint -}}
+{{- $script := resources.Get "js/mup-loop.js" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+<figure id="mup-loop" class="mup-loop" aria-label="Loop-μP 与 Loo-P 的残差和学习率倍率">
+  <div class="ml-panel">
+    <div class="ml-controls" hidden>
+      <div class="ml-presets" role="group" aria-label="执行 48 层的不同组合">
+        <span>同样执行 48 层</span>
+        {{ range slice 2 4 8 }}
+        <button type="button" data-rounds="{{ . }}">{{ div 48 . }} × {{ . }}</button>
+        {{ end }}
+      </div>
+      <div class="ml-inputs">
+        <label>独立层数 L <output data-depth>12</output>
+          <input type="range" min="1" max="48" value="12" aria-label="独立层数 L">
+        </label>
+        <label>执行轮次 R <output data-rounds-count>4</output>
+          <input type="range" min="1" max="8" value="4" aria-label="执行轮次 R">
+        </label>
+      </div>
+    </div>
+    <div class="ml-diagram" aria-hidden="true">
+      <span>48 × 1</span>
+      <div class="ml-track" data-fixed><i></i></div>
+      <span>48 层</span>
+      <strong data-shape>12 × 4</strong>
+      <div class="ml-track" data-current><i></i><i></i><i></i><i></i></div>
+      <strong data-total>48 层</strong>
+    </div>
+    <div class="ml-key">每段渐变代表一轮，同一组权重按相同顺序重复使用。</div>
+    <div aria-live="polite" aria-atomic="true">
+      <table aria-label="固定宽度下两种配方的理论倍率">
+        <thead>
+          <tr><th scope="col">配方与倍率</th><th scope="col">48 × 1</th><th scope="col" data-heading>12 × 4</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Loop-μP · 残差</th><td>0.5×</td><td data-residual>0.25×</td></tr>
+          <tr><th scope="row">Loop-μP · 隐藏层 LR</th><td>0.5×</td><td data-lr>1×</td></tr>
+          <tr><th scope="row">Loo-P · 残差</th><td>0.25×</td><td data-structured>0.25×</td></tr>
+          <tr><th scope="row">Loo-P · 隐藏层 LR</th><td>1×</td><td>1×</td></tr>
+        </tbody>
+      </table>
+      <div class="ml-summary" data-summary>两种结构都执行 48 层。Loop-μP 的隐藏层学习率相差 2 倍，Loo-P 的两项倍率均相同。</div>
+    </div>
+  </div>
+  <figcaption><p>固定宽度，以 12 层执行 1 轮为共同基准。只计算共享段，隐藏层 LR 指隐藏矩阵的 AdamW 学习率。Loo-P 只列乘上模块和轮次权重前的全局残差倍率。数值由公式换算，论文只测试了部分组合。</p></figcaption>
+</figure>
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>

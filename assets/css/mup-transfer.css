@@ -1,0 +1,119 @@
+.mup-transfer {
+    --mt-ink: #176653;
+    --mt-paper: #fcfbf6;
+    --mt-line: #d9ded6;
+    --mt-0: #a65024;
+    --mt-1: #176653;
+    --mt-2: #3e64a4;
+    margin-block: 1.6em;
+    font: 15px/1.5 var(--blog-sans);
+    font-variant-numeric: tabular-nums;
+}
+.dark .mup-transfer {
+    --mt-ink: #8bdfc4;
+    --mt-paper: #152324;
+    --mt-line: #364b49;
+    --mt-0: #ffb287;
+    --mt-1: #8bdfc4;
+    --mt-2: #9abfff;
+}
+.mup-transfer .mt-panel {
+    background: var(--mt-paper);
+    border: 1px solid var(--mt-line);
+    border-radius: 8px;
+    padding: 16px 20px;
+}
+.mup-transfer [hidden] { display: none; }
+.mup-transfer .mt-controls:not([hidden]), .mup-transfer .mt-heading, .mup-transfer .mt-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.mup-transfer .mt-heading:not(:has(span:empty)) {
+    margin: 10px 0 5px;
+    min-height: 36px;
+    color: var(--secondary);
+    font-size: 14px;
+}
+.mup-transfer :is(select, button) {
+    border-radius: 5px;
+    border: 1px solid var(--mt-line);
+    padding: 4px 10px;
+    background: var(--mt-paper);
+    color: var(--mt-ink);
+    font: inherit;
+    min-height: 36px;
+    cursor: pointer;
+}
+.mup-transfer :focus-visible { outline: 2px solid var(--mt-ink); outline-offset: 2px; }
+.mup-transfer button:hover { border-color: var(--mt-ink); }
+.mup-transfer button[aria-pressed="true"] {
+    color: var(--mt-paper);
+    background: var(--mt-ink);
+    border-color: var(--mt-ink);
+}
+.mup-transfer .mt-plot svg {
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    color: var(--secondary);
+    font: 12px var(--blog-sans);
+}
+.mup-transfer .mt-buttons, .mup-transfer .mt-values {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    text-align: center;
+}
+.mup-transfer .mt-buttons { padding: 5px 0 0 45px; justify-items: center; }
+.mup-transfer .mt-buttons button { width: min(56px, 94%); padding: 3px 0; }
+.mup-transfer .mt-axis { text-align: center; margin: 6px 0 14px; font-size: 14px; color: var(--secondary); }
+.mup-transfer .mt-values { padding: 12px 0; border-block: 1px solid var(--mt-line); }
+.mup-transfer .mt-values > div + div { border-left: 1px solid var(--mt-line); }
+.mup-transfer .mt-values span, .mup-transfer .mt-values strong { color: var(--series); }
+.mup-transfer .mt-values span::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    border-top: 2px solid;
+    margin: 0 5px 4px 0;
+}
+.mup-transfer .mt-values > div:nth-child(2) span::before { border-top-style: dashed; }
+.mup-transfer .mt-values > div:nth-child(3) span::before { border-top-style: dotted; }
+.mup-transfer .mt-values strong { display: block; font-size: 24px; line-height: 1.35; }
+.mup-transfer .mt-values small { font-size: 13px; }
+.mup-transfer .mt-source { margin: 12px 0 0; font-size: 14px; }
+.mup-transfer .mt-source summary { cursor: pointer; color: var(--mt-ink); }
+.post-content .mt-source table {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 12px 0 0;
+    font: inherit;
+}
+.post-content .mt-source caption { text-align: left; padding-block: 4px; }
+.post-content .mt-source table th, .post-content .mt-source table:not(.highlighttable) td {
+    padding: 4px 1px;
+    text-align: center;
+    min-width: 0;
+    border-color: var(--mt-line);
+    font-weight: normal;
+}
+.post-content .mt-source th:first-child { width: 25%; }
+.post-content .mt-source thead th { color: var(--mt-ink); }
+@media (max-width: 520px) {
+    .mup-transfer { font-size: 14px; }
+    .mup-transfer .mt-panel { padding: 12px 10px; }
+    .mup-transfer .mt-controls > * { width: 100%; }
+    .mup-transfer .mt-tabs button { flex: 1; padding-inline: 0; }
+    .mup-transfer .mt-values strong { font-size: 21px; }
+    .mup-transfer .mt-values span::before { width: 10px; margin-right: 3px; }
+    .mup-transfer .mt-source { font-size: 12px; }
+    .mup-transfer select { padding-inline: 3px; }
+}
+@media (max-width: 365px) {
+    .mup-transfer .mt-values span::before { display: none; }
+    .mup-transfer .mt-source { font-size: 11px; }
+}
