@@ -10,6 +10,7 @@
     overflow: hidden;
 }
 .note-hyperball { --figure-ink: #11776c; --figure-paper: #e9f6f3; }
+.note-curriculum { --figure-ink: #9a4560; --figure-accent: #13767a; --figure-paper: #fbeef0; }
 .note-mup { --figure-ink: #6653b3; --figure-paper: #f1effb; }
 .dark .note-figure {
     --figure-ink: #87caff;
@@ -17,6 +18,7 @@
     --figure-paper: #182a40;
 }
 .dark .note-hyperball { --figure-ink: #7bdecf; --figure-paper: #142e33; }
+.dark .note-curriculum { --figure-ink: #ffb0bd; --figure-accent: #73d9cf; --figure-paper: #3e252d; }
 .dark .note-mup { --figure-ink: #c1afff; --figure-paper: #27253e; }
 .note-figure svg {
     display: block;
@@ -48,6 +50,16 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+}
+@media (min-width: 801px) {
+    .note-grid:has(> :nth-child(4):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (min-width: 1024px) {
+    .note-grid:has(> :nth-child(4):last-child) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 .note-tile {
     display: flex;

@@ -1,4 +1,8 @@
 # Short English introductions for the illustrated notes on the homepage.
+curriculum-learning:
+  figure: curriculum
+  title: Curriculum learning
+  blurb: When should the learning rate fall if the best data comes last?
 lr-schedules:
   figure: schedules
   title: Learning rate schedules

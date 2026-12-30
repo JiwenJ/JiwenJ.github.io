@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" aria-hidden="true" focusable="false"
+     fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" style="color:var(--figure-ink,currentColor)">
+  <path opacity=".25" stroke-dasharray="1 5" d="M24 26H278M24 53H278M24 81H278M24 109H278"/>
+  <path opacity=".55" d="M24 17V136H284M20 26H24M20 53H24M20 81H24M20 109H24"/>
+  {{- /* Each column has equal token mass. The target fraction grows over time. */ -}}
+  {{- range $i, $h := slice 6 9 13 18 24 32 43 57 73 87 98 106 }}
+  <g transform="translate({{ add 31 (mul $i 21) }} 26)">
+    <rect width="15" height="109" rx="2" fill="currentColor" opacity=".08" stroke="none"/>
+    <rect y="{{ sub 109 $h }}" width="15" height="{{ $h }}" rx="2" fill="currentColor" fill-opacity=".36" stroke-width=".9"/>
+  </g>
+  {{- end }}
+  <g stroke="var(--figure-accent)" stroke-width="2.6">
+    <path opacity=".6" stroke-width="1.6" stroke-dasharray="4 5" d="M39 26 270 126"/>
+    <path d="M39 26H186L270 118"/>
+    <g fill="var(--figure-paper)" stroke-width="2.2">
+      <circle cx="39" cy="26" r="4"/>
+      <circle cx="186" cy="26" r="4.5"/>
+      <circle cx="270" cy="118" r="4"/>
+    </g>
+  </g>
+</svg>

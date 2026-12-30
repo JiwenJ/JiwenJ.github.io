@@ -1,0 +1,50 @@
+{{- $style := resources.Get "css/curriculum-lr.css" | minify | fingerprint -}}
+{{- $script := resources.Get "js/curriculum-lr.js" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+<figure class="curriculum-lr">
+  <div class="cl-legend">
+    <span>目标数据占比</span><span>学习率 / 峰值</span>
+  </div>
+  <svg viewBox="0 0 540 211" role="img" aria-label="横轴为续训进度。目标数据集中在最后十分之一，学习率从峰值线性降到峰值的 2%。">
+    <g fill="none" stroke="currentColor" opacity=".22" stroke-dasharray="3 4">
+      <path d="M52 17H512M52 97H512"/>
+      <path d="M144 17V177M236 17V177M328 17V177M420 17V177"/>
+    </g>
+    <path data-mix fill="var(--mix)" fill-opacity=".23" d="M52 177H466V17H512V177Z"/>
+    <path data-mix-line stroke="var(--mix)" stroke-width="2.4" fill="none" d="M52 177H466V17H512"/>
+    <path data-rate stroke="var(--rate)" stroke-width="3.2" stroke-linejoin="round" fill="none" d="M52 17L512 173.8"/>
+    <path d="M52 17V177H512" fill="none" stroke="currentColor" opacity=".5"/>
+    <g fill="currentColor" text-anchor="end">
+      <text x="44" y="22">100%</text><text x="44" y="102">50%</text><text x="44" y="182">0</text>
+    </g>
+    <g fill="currentColor" text-anchor="middle" transform="translate(0 201)">
+      <text x="52">0</text><text x="144">20%</text><text x="236">40%</text>
+      <text x="328">60%</text><text x="420">80%</text><text x="512">100%</text>
+    </g>
+  </svg>
+  <div class="cl-controls" hidden>
+    <label>数据安排
+      <select data-order>
+        <option value="uniform">全程均匀混入 10%</option>
+        <option value="ramp">最后 20% 逐步混入</option>
+        <option value="late" selected>最后 10% 集中使用</option>
+      </select>
+    </label>
+    <label>学习率
+      <select data-schedule>
+        <option value="linear">线性衰减</option>
+        <option value="cosine">余弦衰减</option>
+        <option value="constant">保持峰值</option>
+      </select>
+    </label>
+    <label class="cl-slider">从续训进度 <output>0%</output> 开始衰减
+      <input type="range" min="0" max="99" step="1" value="0" aria-label="开始衰减时的续训进度">
+    </label>
+  </div>
+  <div class="cl-results" aria-live="polite" aria-atomic="true">
+    <span>目标数据的平均 LR<strong data-target>6.9%</strong></span>
+    <span>全程平均 LR<strong data-all>51.0%</strong></span>
+  </div>
+  <figcaption><p>横轴为续训进度。两项平均值均以峰值 LR 为单位。蓝色面积固定为 10%，衰减曲线的终点固定为峰值的 2%。</p></figcaption>
+</figure>
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>

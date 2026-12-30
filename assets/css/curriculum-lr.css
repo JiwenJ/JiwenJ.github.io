@@ -1,0 +1,104 @@
+.curriculum-lr {
+    --mix: #206ba8;
+    --rate: #bc4e19;
+    margin-block: 1.6em;
+    font: 15px/1.5 var(--blog-sans);
+    font-variant-numeric: tabular-nums;
+}
+.dark .curriculum-lr { --mix: #8aceff; --rate: #ffad7d; }
+.curriculum-lr svg {
+    display: block;
+    width: 100%;
+    color: var(--secondary);
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+.cl-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 6px;
+}
+.cl-legend span::before {
+    content: "";
+    display: inline-block;
+    background: var(--mix);
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    vertical-align: middle;
+    opacity: .7;
+}
+.cl-legend span + span::before {
+    background: var(--rate);
+    width: 19px;
+    height: 3px;
+    opacity: 1;
+}
+.cl-controls:not([hidden]), .cl-results {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 12px 20px;
+}
+.cl-controls select {
+    display: block;
+    margin-top: 4px;
+    padding: 7px 6px;
+    width: 100%;
+    min-height: 40px;
+    color: var(--primary);
+    background: var(--theme);
+    font: inherit;
+    border: 1px solid var(--tertiary);
+    border-radius: 5px;
+}
+.cl-slider { grid-column: 1 / -1; }
+.cl-slider output { color: var(--rate); font-weight: 600; }
+.cl-slider input {
+    display: block;
+    appearance: auto;
+    accent-color: var(--rate);
+    width: 100%;
+    height: 28px;
+    cursor: pointer;
+    margin: 0;
+}
+.cl-controls :focus-visible { outline: 2px solid var(--mix); outline-offset: 3px; }
+.cl-results {
+    margin-top: 12px;
+    border-block: 1px solid var(--tertiary);
+    padding: 12px 0;
+    color: var(--secondary);
+}
+.cl-results strong {
+    display: block;
+    font-size: 26px;
+    color: var(--primary);
+    line-height: 1.3;
+}
+.cl-results [data-target] { color: var(--mix); }
+@media (max-width: 520px) {
+    .post-content:has(.curriculum-lr) > table {
+        display: table;
+        word-break: normal;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+    }
+    .blog-post .post-content:has(.curriculum-lr) > table :is(th, td) {
+        min-width: 0;
+        padding: 8px 4px;
+    }
+    .post-content:has(.curriculum-lr) > table td[style*="right"] {
+        white-space: nowrap;
+    }
+    .curriculum-lr { font-size: 14px; }
+    .curriculum-lr svg { font-size: 19px; }
+    .cl-controls:not([hidden]), .cl-results { gap: 10px; }
+    .cl-controls select { padding-inline: 2px; }
+    .cl-results strong { font-size: 23px; }
+}
+@media (max-width: 360px) {
+    .cl-controls:not([hidden]) { grid-template-columns: 1fr; }
+}
+@media print { .cl-controls:not([hidden]) { display: none; } }
