@@ -55,3 +55,68 @@
     draw();
     find(".cl-controls").hidden = false;
 })();
+
+(() => {
+    const figure = document.querySelector(".joint-lr");
+    if (!figure) return;
+    const find = selector => figure.querySelector(selector);
+    const grid = find(".joint-grid");
+    const cells = [];
+    const label = text => {
+        const span = document.createElement("span");
+        span.textContent = text;
+        grid.append(span);
+    };
+    label("占比 ╲ LR");
+    for (const rate of ["0.3 · B", "0.4", "0.5 · A"]) label(rate);
+    for (let k = 2; k <= 5; k++) {
+        label(k * 10 + "%");
+        for (let j = 3; j <= 5; j++) {
+            const counts = [2, k, 10 - k, 8];
+            const rates = [5, j, 6 - j, 1];
+            let x = 0;
+            rates.forEach((lr, t) => { x += (lr / 10) * (counts[t] / 10 - x); });
+            const loss = (1 - x) ** 2 / 2;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = loss.toFixed(5);
+            button.setAttribute("aria-label", "第二步目标占比 " + k * 10 + "%，LR " + j / 10 + "，损失 " + button.textContent);
+            const cell = { k, j, counts, rates, loss, button };
+            cells.push(cell);
+            grid.append(button);
+            button.addEventListener("click", () => select(cell));
+        }
+    }
+    const initial = cells.find(c => c.k === 5 && c.j === 5);
+    const best = values => values.reduce((a, b) => a.loss <= b.loss ? a : b);
+    const low = best(cells).loss;
+    const high = Math.max(...cells.map(c => c.loss));
+    for (const c of cells) {
+        const shade = 5 + 25 * (high - c.loss) / (high - low);
+        c.button.style.setProperty("--shade", shade + "%");
+    }
+    let current;
+    function select(cell, message) {
+        current = cell;
+        cells.forEach(c => c.button.setAttribute("aria-pressed", String(cell === c)));
+        find("[data-data-path]").textContent = cell.counts.map(n => n * 10 + "%").join("  ·  ");
+        find("[data-lr-path]").textContent = cell.rates.map(n => n / 10).join("  ·  ");
+        find("[data-loss]").textContent = cell.loss.toFixed(9);
+        find(".joint-feedback").textContent = message || "选中一个组合后，可以只改一个变量，或同时优化两者。";
+    }
+    for (const button of figure.querySelectorAll("[data-action]")) {
+        button.addEventListener("click", () => {
+            const action = button.dataset.action;
+            if (action === "reset") return select(initial);
+            const candidates = cells.filter(c => action === "both" ||
+                (action === "data" ? c.j === current.j : c.k === current.k));
+            const next = best(candidates);
+            const scope = action === "both" ? "全部 12 个组合" : action === "data" ? "同一列" : "同一行";
+            const result = current === next ? "里，当前组合已是最优。" :
+                "里，最低损失比上次低 " + (current.loss - next.loss).toFixed(6) + "。";
+            select(next, scope + result);
+        });
+    }
+    select(initial);
+    figure.hidden = false;
+})();

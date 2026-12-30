@@ -1,0 +1,17 @@
+<figure class="joint-lr" hidden aria-label="四步训练的联合搜索">
+  <div class="joint-title">四步训练的终点损失 <span>越低越好</span></div>
+  <div class="joint-grid" role="group" aria-label="选择第二步的目标占比和学习率"></div>
+  <div class="joint-selected" aria-live="polite" aria-atomic="true">
+    <div>目标占比 <strong data-data-path></strong></div>
+    <div>学习率 <strong data-lr-path></strong></div>
+    <div>终点损失 <strong data-loss></strong></div>
+  </div>
+  <div class="joint-actions">
+    <button type="button" data-action="data">只调数据</button>
+    <button type="button" data-action="rate">只调 LR</button>
+    <button type="button" data-action="both">联合求解</button>
+    <button type="button" data-action="reset">重置</button>
+  </div>
+  <div class="joint-feedback" role="status"></div>
+  <figcaption><p>行是第二步的目标占比，列是第二步的学习率。点击格子查看整条序列。其余步由首尾值和预算确定，颜色越深，损失越低。</p></figcaption>
+</figure>
