@@ -1,0 +1,667 @@
+[
+  {
+    "label": "架构与预训练",
+    "ask": "哪些层共享，轮次之间传什么？",
+    "items": [
+      {
+        "name": "GLM-5.4 · Weights",
+        "title": "GLM-5.4 open weights",
+        "ask": "GLM-5.4 的公开配置把哪些层设为共享段，哪些状态仍要独立？",
+        "url": "https://huggingface.co/zai-org/GLM-5.4"
+      },
+      {
+        "name": "Dory2.0",
+        "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+        "ask": "如何在预训练中途加入多种深度，并让每次更新都包括单轮信号？",
+        "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+        "guide": true
+      },
+      {
+        "name": "OmegaLoop",
+        "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
+        "ask": "怎样把恒等残差延伸到轮次之间，并让不同深度都见到监督？",
+        "url": "https://arxiv.org/abs/2612.35519",
+        "guide": true
+      },
+      {
+        "name": "HelixLoop",
+        "title": "HelixLoop: Scaling Looped Transformers with Loop Transition Blocks",
+        "ask": "在每轮出口加一个转换模块，能否让后续轮次修订更早的块？",
+        "url": "https://arxiv.org/abs/2612.24497"
+      },
+      {
+        "name": "Inkling 2 Mini Base",
+        "title": "Inkling 2 Mini Base",
+        "ask": "在助手后训练之前，哪些跨轮信息通路就已经存在？",
+        "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+        "guide": true
+      },
+      {
+        "name": "Recurloop",
+        "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
+        "ask": "深度内循环与跨 token 的状态反馈如何共存？",
+        "url": "https://arxiv.org/abs/2612.03907"
+      },
+      {
+        "name": "Inkling 2 Mini",
+        "title": "Introducing Inkling 2 Mini",
+        "ask": "中间十二层跑三次时，前段与前一轮的消息怎样混合？",
+        "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+        "guide": true
+      },
+      {
+        "name": "SenseNova Loop-9B",
+        "title": "SenseNova Loop-9B Official Release: Deeper Computation with Fewer Parameters",
+        "ask": "两条残差流、两轮共享块和内部归一化各自在数什么？",
+        "url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435"
+      },
+      {
+        "name": "Elastic Latent Recurrence",
+        "title": "One Model to Loop Them All: Elastic Latent Recurrence for Language Models",
+        "ask": "混合轮数训练推迟到预训练后段，如何保住单轮性能？",
+        "url": "https://arxiv.org/abs/2610.12582"
+      },
+      {
+        "name": "Nanbeige4.2-3B",
+        "title": "Nanbeige4.2-3B：探索通用Agent小模型",
+        "ask": "从头引入循环和后期改造已有模型，能力与成本各有什么变化？",
+        "url": "https://hub.baai.ac.cn/view/56807",
+        "guide": true
+      },
+      {
+        "name": "IQuest-Coder-V1",
+        "title": "IQuest-Coder-V1 Technical Report",
+        "ask": "第二轮查询怎样组合第一轮的全局 KV 与本轮的因果上下文？",
+        "url": "https://arxiv.org/abs/2603.16733"
+      },
+      {
+        "name": "Ouro",
+        "title": "Scaling Latent Reasoning via Looped Language Models",
+        "ask": "逐 token 的退出分布如何学习？阈值怎样决定实际执行轮数？",
+        "url": "https://arxiv.org/abs/2510.25741",
+        "guide": true
+      },
+      {
+        "name": "Huginn",
+        "title": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach",
+        "ask": "训练时如何抽取循环深度、注入输入，并限制反传长度？",
+        "url": "https://arxiv.org/abs/2502.05171",
+        "guide": true
+      }
+    ]
+  },
+  {
+    "label": "规模与超参数迁移",
+    "ask": "按参数、FLOPs 或耗时比较，结论一样吗？",
+    "items": [
+      {
+        "name": "Tied vs. Untied",
+        "title": "Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?",
+        "ask": "对齐每个 token 的计算量后，权重共享本身还会缩短解答吗？",
+        "url": "https://arxiv.org/abs/2612.45939",
+        "guide": true
+      },
+      {
+        "name": "Test-Time Compute Scaling",
+        "title": "Test-time compute scaling beyond the training budget",
+        "ask": "过了训练时见过的预算，再加一轮、再写一步和多采一个答案，收益各有多大？",
+        "url": "https://www.diffusion-capital.com/en/insights/test-time-scaling"
+      },
+      {
+        "name": "Loo-P beyond Language",
+        "title": "Loo-P beyond Language: Scaling Looped Transformers with Structured Residuals",
+        "ask": "模块之间和轮次之间怎样分配残差？语言和视觉任务的共享代价相同吗？",
+        "url": "https://arxiv.org/abs/2611.36567"
+      },
+      {
+        "name": "GLM-5.4",
+        "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+        "ask": "已有底座增加轮数时，怎样区分模型规模、续训和深度各自的贡献？",
+        "url": "https://z.ai/blog/glm-5.4?lang=en",
+        "guide": true
+      },
+      {
+        "name": "NextTransformer",
+        "title": "NextTransformer: looped architectures under matched training budgets",
+        "ask": "八种循环变体使用同一批 token 时，理论 FLOPs 和检查点进度怎样对齐？",
+        "url": "https://interactive-active-ai.github.io/NextTransformer/docs/methods/zoo/"
+      },
+      {
+        "name": "Truncate or Not?",
+        "title": "Truncate or Not? A Scaling Study of Looped Transformers with Truncated Backpropagation",
+        "ask": "把前向和反向轮数同时放开，省下的计算更适合用于哪里？",
+        "url": "https://arxiv.org/abs/2610.26030"
+      },
+      {
+        "name": "SMELT",
+        "title": "SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers",
+        "ask": "参数、每 token 运算量和 KV 同时匹配时，循环 MoE 还可以改变哪些结构？",
+        "url": "https://arxiv.org/abs/2609.01343",
+        "guide": true
+      },
+      {
+        "name": "Loop the Loopies!",
+        "title": "Loop the Loopies!",
+        "ask": "训练耗时相近时，微批量、检查点重算和理论 FLOPs 各有什么变化？",
+        "url": "https://arxiv.org/abs/2607.16051",
+        "guide": true
+      },
+      {
+        "name": "Loop-μP",
+        "title": "Loop-μP: Residual Scaling and Hyperparameter Transfer in Looped Transformers",
+        "ask": "为什么增加独立层数和重复轮数，对残差和学习率的影响不同？",
+        "url": "https://arxiv.org/abs/2606.18524",
+        "guide": true
+      },
+      {
+        "name": "Iso-Depth Scaling Laws",
+        "title": "How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models",
+        "ask": "固定执行深度，一份权重再用一次相当于多少独立参数？",
+        "url": "https://arxiv.org/abs/2604.21106",
+        "guide": true
+      }
+    ]
+  },
+  {
+    "label": "跨轮计算与诊断",
+    "ask": "后续轮次能否读懂之前写下的状态？",
+    "items": [
+      {
+        "name": "Circuit reuse",
+        "title": "From Weight Sharing to Circuit Reuse: Enabling Silent Serial Computation in Looped Transformers",
+        "ask": "第一次算完后，下一轮能读出结果并再次执行同一种运算吗？",
+        "url": "https://arxiv.org/abs/2612.46180",
+        "guide": true
+      },
+      {
+        "name": "Inkling · Neuronpedia",
+        "title": "Looped Transformers: Inkling 2 Mini",
+        "ask": "在逐轮神经元视图里，如何找到可跟踪、可干预的特征？",
+        "url": "https://www.neuronpedia.org/blog/looped-transformers",
+        "guide": true
+      },
+      {
+        "name": "Do Loops Count as Reasoning Steps?",
+        "title": "Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models",
+        "ask": "首选词变了，还是同一个词的概率升高了？",
+        "url": "https://arxiv.org/abs/2612.25599",
+        "guide": true
+      },
+      {
+        "name": "Depth Without Composition",
+        "title": "Depth Without Composition: Why Pretrained Looped Language Models Fail Latent Two-Hop Reasoning",
+        "ask": "单独会答的两条事实，为何在同一次前向里接不起来？",
+        "url": "https://arxiv.org/abs/2612.17704",
+        "guide": true
+      },
+      {
+        "name": "Thinking Is Talking",
+        "title": "Thinking is Talking: Looped Transformers Natively Support Latent Communication",
+        "ask": "将一个实例的中间状态交给另一个实例，在哪个轮次能续上计算？",
+        "url": "https://arxiv.org/abs/2612.16395"
+      },
+      {
+        "name": "Jacobian Lens",
+        "title": "The Jacobian lens meets recurrence: Can we still monitor AI that thinks in loops?",
+        "ask": "中间状态的一点扰动，经过余下各轮会怎样改变最后的预测？",
+        "url": "https://fin.ai/research/the-jacobian-lens-meets-recurrence",
+        "guide": true
+      },
+      {
+        "name": "Breaking the Limit Cycle",
+        "title": "Breaking the Limit Cycle in Looped Transformers",
+        "ask": "准确率在奇偶轮之间摇摆时，怎样区分状态振荡与持续改善？",
+        "url": "https://people.eecs.berkeley.edu/~krishna/kernel/limit-cycle.html"
+      },
+      {
+        "name": "LoopTitan",
+        "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
+        "ask": "让独立层模型也变深变窄以后，重复使用同一组参数还贡献了多少？",
+        "url": "https://arxiv.org/abs/2611.34821"
+      },
+      {
+        "name": "Interpreting Inkling",
+        "title": "Interpreting Inkling 2 Mini",
+        "ask": "共享层能通过下一轮的其他层读回自己曾经写下的信息吗？",
+        "url": "https://www.goodfire.com/research/interpreting-inkling-2-mini",
+        "guide": true
+      },
+      {
+        "name": "Shared Weights, Selected Computations",
+        "title": "Shared Weights, Selected Computations: How Looped Transformers Route What Each Loop Does",
+        "ask": "同一组权重为什么可以前进一跳、两跳，或者停在原处？",
+        "url": "https://arxiv.org/abs/2609.39892"
+      },
+      {
+        "name": "Mechanistic Analysis",
+        "title": "A Mechanistic Analysis of Looped Reasoning Language Models",
+        "ask": "轮末状态稳定以后，轮内各层是否还在做不同的事？",
+        "url": "https://arxiv.org/abs/2604.11791",
+        "guide": true
+      },
+      {
+        "name": "Latent Chain-of-Thought?",
+        "title": "Latent Chain-of-Thought? Decoding the Depth-Recurrent Transformer",
+        "ask": "对 Huginn 换一个读出层或读出头，看到的中间算术结果会变化吗？",
+        "url": "https://arxiv.org/abs/2507.02199",
+        "guide": true
+      }
+    ]
+  },
+  {
+    "label": "表达能力与外推",
+    "ask": "学会一种操作，就能处理更长的输入吗？",
+    "items": [
+      {
+        "name": "Loop Equivariance",
+        "title": "Equivariance and Minimum Head Counts in Looped Self-Attention",
+        "ask": "只看最终输入输出，什么条件下能辨识重复的层和执行深度？",
+        "url": "https://arxiv.org/abs/2612.43344"
+      },
+      {
+        "name": "Exact Parsing",
+        "title": "Exact Parsing with Looped Transformers: Storage, Depth, and Scheduling",
+        "ask": "精确解析需要怎样的工作空间、执行次序和循环深度？",
+        "url": "https://openreview.net/forum?id=ui30anlEwI"
+      },
+      {
+        "name": "CoT vs. Latent Thought",
+        "title": "A Formal Comparison Between Chain of Thought and Latent Thought",
+        "ask": "隐状态的并行计算与随机生成的采样能力分别适合什么任务？",
+        "url": "https://arxiv.org/abs/2509.25239",
+        "guide": true
+      },
+      {
+        "name": "Reasoning with Latent Thoughts",
+        "title": "Reasoning with Latent Thoughts: On the Power of Looped Transformers",
+        "ask": "构造一个能模拟多步思维链的循环模型，需要怎样的额外工作位置？",
+        "url": "https://arxiv.org/abs/2502.17416",
+        "guide": true
+      },
+      {
+        "name": "Length Generalization",
+        "title": "Looped Transformers for Length Generalization",
+        "ask": "同一条局部规则重复执行，什么情况下可以从短输入泛化到长输入？",
+        "url": "https://arxiv.org/abs/2409.15647"
+      }
+    ]
+  },
+  {
+    "label": "梯度与优化器",
+    "ask": "截断和正交化怎样改变各轮的贡献？",
+    "items": [
+      {
+        "name": "GLM-5.4 · NeMo",
+        "title": "GLM-5.4 BF16 training with looped sparse attention in NeMo",
+        "ask": "共享核心跑两遍时，训练框架如何按文档边界隔离稀疏注意力状态？",
+        "url": "https://github.com/NVIDIA-NeMo/Automodel/pull/5465"
+      },
+      {
+        "name": "GLM-5.4 · SGLang & Miles",
+        "title": "SGLang and Miles Add Day-0 Support for GLM-5.4",
+        "ask": "每轮选中的专家不同，强化学习的路由重放要记录哪些决策？",
+        "url": "https://www.sglang.io/blog/glm-5.4-day0-support",
+        "guide": true
+      },
+      {
+        "name": "Beyond Recursion Depth",
+        "title": "Beyond Recursion Depth: Understanding and Learning Update Strength in Token-Routed Recursive Transformers",
+        "ask": "路由器已决定执行次数，下一轮到底该改动多少？",
+        "url": "https://arxiv.org/abs/2612.32628",
+        "guide": true
+      },
+      {
+        "name": "DeltaLoop",
+        "title": "DeltaLoop: Controlling Residual Writes in Looped Transformers",
+        "ask": "怎样让注意力头减少和上一轮重叠的写入，又保留新的信息？",
+        "url": "https://arxiv.org/abs/2612.22671"
+      },
+      {
+        "name": "Dory · NeMo",
+        "title": "Training NVIDIA Dory in NeMo AutoModel",
+        "ask": "训练代码分别在哪里控制前向轮数、反传窗口和更新后归一化？",
+        "url": "https://github.com/NVIDIA-NeMo/Automodel/pull/5032",
+        "guide": true
+      },
+      {
+        "name": "Looped MoE & Muon · Stage 0",
+        "title": "Why Looped MoE and Matrix Optimizers Need Co-Design: Triple-Budget Controls, Gradient Asymmetry, and Stage 0 Protocol",
+        "ask": "如何判断分轮梯度的差异经过矩阵正交化后是否仍有影响？这是待验证的方案。",
+        "url": "https://zaychikliu.github.io/blog/2026/loop-optimizer-codesign-stage0-protocol/",
+        "guide": true
+      },
+      {
+        "name": "LoopAda",
+        "title": "When Gradient Disagreement Improves Prediction in Looped Networks",
+        "ask": "总梯度相同但分轮分歧不同时，二阶统计能否给出不同方向？",
+        "url": "https://arxiv.org/abs/2611.35881"
+      },
+      {
+        "name": "Sparrow",
+        "title": "How to build and train your recurrent-depth model: A fixed-point perspective",
+        "ask": "为什么控制 SwiGLU 的放大率会同时牵涉行范数和谱范数？",
+        "url": "https://arxiv.org/abs/2611.31513"
+      },
+      {
+        "name": "How Much Gradient Does Truncation Lose?",
+        "title": "How Much Gradient Does Truncated Backprop Lose in Looped Transformers?",
+        "ask": "只反传最后几轮，截掉的梯度有多大？这个量能预测训练代价吗？",
+        "url": "https://arxiv.org/abs/2610.28871"
+      },
+      {
+        "name": "ReLaDrift",
+        "title": "ReLaDrift: Recurrent Language Generation via Drifting for Test-Time Scaling",
+        "ask": "双向网络从噪声草稿出发时，只对最后一轮反传会保留什么信号？",
+        "url": "https://arxiv.org/abs/2610.23225"
+      },
+      {
+        "name": "Gradient Pooling",
+        "title": "How Weight Tying Elicits Iterative Computation in Looped Transformers",
+        "ask": "改变跨轮汇总的梯度比例，会影响模型学到可复用的一跳操作吗？",
+        "url": "https://openreview.net/forum?id=vJgG20sjea"
+      },
+      {
+        "name": "TAGS",
+        "title": "Trajectory-Aligned Gradient Suppression for Test-Time Generalization in Recurrent Transformers",
+        "ask": "抑制沿轨迹方向回传的分量，能否改善超出训练轮数的表现？",
+        "url": "https://openreview.net/forum?id=IOzIMrkHym"
+      },
+      {
+        "name": "Parcae",
+        "title": "Parcae: Scaling Laws For Stable Looped Language Models",
+        "ask": "线性状态通路为什么会放大输入？怎样限制它，同时保留共享块的非线性更新？",
+        "url": "https://arxiv.org/abs/2604.12946",
+        "guide": true
+      }
+    ]
+  },
+  {
+    "label": "改造与后训练",
+    "ask": "已有模型加一轮，收益从哪里来？",
+    "items": [
+      {
+        "name": "ReDAPT",
+        "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
+        "ask": "完成后训练的推理模型接入三轮后，监督微调和在策略蒸馏分别教会了什么？",
+        "url": "https://arxiv.org/abs/2612.44397",
+        "guide": true
+      },
+      {
+        "name": "Folding Pretrained Tabular Models",
+        "title": "Folding Pretrained Tabular Foundation Models",
+        "ask": "为什么相邻层的余弦很高，折叠后的表格模型仍会失去概率校准？",
+        "url": "https://arxiv.org/abs/2612.42556",
+        "guide": true
+      },
+      {
+        "name": "Qwen3 · Gates",
+        "title": "Testing Loop Transformer Retrofitting on Qwen3-0.6B Middle Layers",
+        "ask": "标量门、逐 token 门和 LoRA 改造旧模型时，哪里最容易失稳？",
+        "url": "https://lilting.ch/en/articles/qwen3-06b-loop-transformer-retrofit"
+      },
+      {
+        "name": "DeepSeek 1214 · Same Adapter",
+        "title": "Looped DeepSeek-V4.1-Flash-1214: Beating Both Stock and Unlooped Same-Adapter T=1 Under a Uniform 64K Window",
+        "ask": "同一适配器只跑一轮能排除哪些解释？还缺哪种独立训练的对照？",
+        "url": "https://blog.tiltastech.com/projects/looped-deepseek-v41-1214-recurrent-depth/",
+        "guide": true
+      },
+      {
+        "name": "Post-Training Loops in Hybrid LLMs",
+        "title": "Post-Training Loops Work in Hybrid LLMs",
+        "ask": "固定思考长度后，混合模型的第二轮还有收益吗？注意力缓存能否共用？",
+        "url": "https://arxiv.org/abs/2612.35102",
+        "guide": true
+      },
+      {
+        "name": "MiMiMo",
+        "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+        "ask": "只共享专家和共享整个块相比，给每轮独立路由需要多少额外参数？",
+        "url": "https://arxiv.org/abs/2612.13385"
+      },
+      {
+        "name": "Qwen · Single-Pass Controls",
+        "title": "Can a small looped adapter make a model think less? Yes for Qwen 3.5/3.6, no for Qwen4 and others",
+        "ask": "单轮适配器也读相同示范，输出缩短中有多少能归到循环本身？",
+        "url": "https://01.me/en/2026/12/looped-adapter-qwen-think-less/",
+        "guide": true
+      },
+      {
+        "name": "Do Looped Transformers Forget More?",
+        "title": "Do Looped Transformers Forget More? Weight Sharing and Catastrophic Forgetting in Continual Pretraining",
+        "ask": "旧领域遗忘、新领域学习、重放比例和学习率之间如何权衡？",
+        "url": "https://vincentlarkin.com/papers/looped-forgetting.html"
+      },
+      {
+        "name": "Loop Surgery",
+        "title": "Loop Surgery: can you bolt a thinking-loop onto a model you already have?",
+        "ask": "新接入的循环通路初始为零，和同预算的单轮微调还有多大差距？",
+        "url": "https://huggingface.co/blog/rkreddyp/loop-surgery"
+      },
+      {
+        "name": "Recurrent GLiDE",
+        "title": "Recurrent Looped Transformers: Pushing the Frontier in Decision Models and Scaling Reasoning in Latent Space",
+        "ask": "决策模型已经训练好时，选择循环位置和更新幅度会怎样影响结果？",
+        "url": "https://fastino.ai/blog/recurrent-looped-transformers-glide",
+        "guide": true
+      },
+      {
+        "name": "There Is No Free Loop",
+        "title": "There Is No Free Loop: When Does Looping a Trained Model Pay for Its Inference Compute?",
+        "ask": "既要胜过等参数的单轮模型，又要胜过同推理预算的替代方案，哪些设置能做到？",
+        "url": "https://arxiv.org/abs/2610.42030"
+      },
+      {
+        "name": "Closing the Loop",
+        "title": "Closing the Loop: Practical Training Recipes for Looped Language Models",
+        "ask": "转换底座时，输入混合和出口监督如何配合？",
+        "url": "https://arxiv.org/abs/2610.00673"
+      },
+      {
+        "name": "Retrofitted Recurrence",
+        "title": "Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence",
+        "ask": "逐步提高平均轮次，能否把早期计算留给更多数据？",
+        "url": "https://arxiv.org/abs/2511.07384"
+      }
+    ]
+  },
+  {
+    "label": "自适应深度",
+    "ask": "谁来决定继续计算，什么时候可以停？",
+    "items": [
+      {
+        "name": "LeapStep",
+        "title": "LeapStep: Learning to Reduce Recurrent Computation in Looped Transformers",
+        "ask": "预测出的状态更接近终点，为什么可能反而更晚退出？",
+        "url": "https://arxiv.org/abs/2612.45988"
+      },
+      {
+        "name": "Direct Mixture Optimization",
+        "title": "Direct Mixture Optimization: Your Looped Language Model is Secretly a Finite Mixture Model",
+        "ask": "先对不同出口的损失求期望，和先混合它们的概率，差在哪里？",
+        "url": "https://arxiv.org/abs/2612.14712"
+      },
+      {
+        "name": "Spherical Fixed-Point Reasoners",
+        "title": "Spherical Fixed-Point Reasoners: Adaptive Loop Halting on the Hypersphere",
+        "ask": "在单位球面上迭代时，怎样把几何残差变成停止条件？",
+        "url": "https://arxiv.org/abs/2610.25646"
+      },
+      {
+        "name": "Revision Risk",
+        "title": "Question Selection and Answer Scoring Shape Revision Risk in Recurrent Language Models",
+        "ask": "固定答案读出方式，只换选题规则，提前交卷的修订风险还一样吗？",
+        "url": "https://www.mdpi.com/2076-3417/16/19/9857",
+        "guide": true
+      },
+      {
+        "name": "LoopFormer",
+        "title": "LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation",
+        "ask": "用两步走完全程，和走完四步路径的一半，为什么不同？",
+        "url": "https://arxiv.org/abs/2602.11451",
+        "guide": true
+      },
+      {
+        "name": "Mixture-of-Recursions",
+        "title": "Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation",
+        "ask": "哪些 token 进入下一轮？提前停止后缺失的 KV 怎么处理？",
+        "url": "https://arxiv.org/abs/2507.10524",
+        "guide": true
+      }
+    ]
+  },
+  {
+    "label": "推理与缓存",
+    "ask": "首 token、解码速度和并发各受什么限制？",
+    "items": [
+      {
+        "name": "Read Once, Loop Many",
+        "title": "Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models",
+        "ask": "已有共享 KV 时，能否复用远处各块的输出，同时更新查询权重？",
+        "url": "https://arxiv.org/abs/2612.46794"
+      },
+      {
+        "name": "KV readers and writers",
+        "title": "Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models",
+        "ask": "两种策略都只保留两份 KV，改成各自写入前缀后谁更好？",
+        "url": "https://arxiv.org/abs/2612.41143",
+        "guide": true
+      },
+      {
+        "name": "LoopLattice",
+        "title": "Pipelining the Loop Lattice: Exact Block-Speculative Decoding for Looped Language Models",
+        "ask": "浅层起草时能看到哪个位置、哪一轮的缓存？最后由谁确认？",
+        "url": "https://arxiv.org/abs/2612.33353"
+      },
+      {
+        "name": "IBM · Looped Prediction Transformer",
+        "title": "What if sharing memory could make AI smarter?",
+        "ask": "把远处上下文交给首轮缓存后，后续轮次还要保留多长的近期窗口？",
+        "url": "https://research.ibm.com/blog/what-if-sharing-memory-could-make-ai-smarter",
+        "guide": true
+      },
+      {
+        "name": "LoopExit",
+        "title": "LoopExit: Prefill Early Exit with Cache Sharing for Looped Transformers",
+        "ask": "只让提示的尾部进入深轮，能否减少首 token 等待时间？",
+        "url": "https://arxiv.org/abs/2612.17080"
+      },
+      {
+        "name": "CED-Loop",
+        "title": "CED-Loop: Depth Looping for Memory-Bound Decoder Inference",
+        "ask": "多层和多轮都读编码器投影出的缓存时，权重与显存流量怎样变化？",
+        "url": "https://arxiv.org/abs/2612.07005"
+      },
+      {
+        "name": "DLA",
+        "title": "DLA: Decomposed Latent Attention for Looped Language Models",
+        "ask": "共同的 KV 均值和各轮差异应该各存多少信息？",
+        "url": "https://arxiv.org/abs/2612.02990"
+      },
+      {
+        "name": "GLM-5.4 · Pipeline Parallelism",
+        "title": "Pipeline parallelism for looped transformers",
+        "ask": "把共享层分给两张卡时，怎样少移动首轮写下的长缓存？",
+        "url": "https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers",
+        "guide": true
+      },
+      {
+        "name": "One-Pass Prefill",
+        "title": "Prefill a looped model with one pass of the loop",
+        "ask": "只做一轮预填充，再预测后续 KV，要牺牲多少质量？",
+        "url": "https://advprop.ai/notes/cache-transfer/"
+      },
+      {
+        "name": "Inkling · vLLM",
+        "title": "Inkling 2 Mini on vLLM: Day-0 Support for a Looped Model",
+        "ask": "vLLM 怎样给同一权重的多次调用分配独立缓存和消息？",
+        "url": "https://vllm.ai/blog/2026-11-20-inkling2-mini"
+      },
+      {
+        "name": "LoopSpec",
+        "title": "LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers",
+        "ask": "浅轮已给出草稿，深轮如何验证并复用已经做过的工作？",
+        "url": "https://arxiv.org/abs/2609.17184",
+        "guide": true
+      },
+      {
+        "name": "Looped Latent Attention",
+        "title": "Looped Latent Attention: Cross-Loop KV Compression for Looped Transformers",
+        "ask": "跨轮的 KV 轨迹能压到多低的维度？重建时又要付出什么代价？",
+        "url": "https://arxiv.org/abs/2607.15456",
+        "guide": true
+      },
+      {
+        "name": "MELT",
+        "title": "Memory-Efficient Looped Transformer: Decoupling Compute from Memory in Looped Language Models",
+        "ask": "把每层的跨轮记忆压成一个门控状态，如何让旧模型适应？",
+        "url": "https://arxiv.org/abs/2605.07721",
+        "guide": true
+      },
+      {
+        "name": "Parallel Loop Transformer",
+        "title": "Parallel Loop Transformer for Efficient Test-Time Computation Scaling",
+        "ask": "哪些跨 token 依赖必须先移位，后续轮次才可以并行？",
+        "url": "https://arxiv.org/abs/2510.24824",
+        "guide": true
+      }
+    ]
+  },
+  {
+    "label": "递归推理与应用",
+    "ask": "解数独、画图、做检索，该重复哪一步？",
+    "items": [
+      {
+        "name": "GameLoop",
+        "title": "GameLoop: Recurrent Decision Model for Real-Time Visual Game Control",
+        "ask": "第一轮已经确定的动作能否锁定，第二轮只改剩下的部分？",
+        "url": "https://arxiv.org/abs/2612.44595"
+      },
+      {
+        "name": "Video Diffusion Transformer",
+        "title": "How Should We Loop a Video Diffusion Transformer?",
+        "ask": "要保留原图、匹配文字或降低去噪误差，最佳重复顺序是否相同？",
+        "url": "https://arxiv.org/abs/2612.32796"
+      },
+      {
+        "name": "Loop2Vec",
+        "title": "Loop2Vec: Depth-Recurrent LLMs as Reasoning Retrievers",
+        "ask": "做检索时，沿深度多算几轮和添加连续思考位置能否叠加？",
+        "url": "https://arxiv.org/abs/2612.07682"
+      },
+      {
+        "name": "LoopDrive",
+        "title": "LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers",
+        "ask": "为什么感知、轨迹生成和打分不适合同样的循环次数？",
+        "url": "https://arxiv.org/abs/2612.06316"
+      },
+      {
+        "name": "Looped MMDiT",
+        "title": "【技术博客】从更大参数到更深计算：Looped MMDiT 的图像生成 Scaling 探索",
+        "ask": "在一次图像去噪里，给中间轮次加监督或自调制后会怎样？",
+        "url": "https://www.sensetime.com/cn/news/looped-mm-di-t-scaling",
+        "guide": true
+      },
+      {
+        "name": "TraceViT",
+        "title": "TraceViT: Grounded Trace Supervision for Visual Abstract Reasoning",
+        "ask": "怎样监督中间网格的变换顺序，同时允许模型自行分配轮次？",
+        "url": "https://arxiv.org/abs/2607.29586"
+      },
+      {
+        "name": "TRM",
+        "title": "Less is More: Recursive Reasoning with Tiny Networks",
+        "ask": "一个小网络怎样轮流更新潜在状态和候选答案？",
+        "url": "https://arxiv.org/abs/2510.04871",
+        "guide": true
+      },
+      {
+        "name": "HRM",
+        "title": "Hierarchical Reasoning Model",
+        "ask": "两个更新频率不同的循环模块怎样交换信息？",
+        "url": "https://arxiv.org/abs/2506.21734",
+        "guide": true
+      }
+    ]
+  }
+]

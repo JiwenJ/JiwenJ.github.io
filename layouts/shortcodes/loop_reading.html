@@ -1,0 +1,58 @@
+{{- /* The catalog links to unversioned abstracts. Keep the article's specific editions. */ -}}
+{{- $ids := dict -}}
+{{- range .Page.Params.references -}}
+  {{- $key := .url -}}
+  {{- if hasPrefix $key "https://arxiv.org/abs/" -}}
+    {{- $key = replaceRE "v[0-9]+$" "" $key -}}
+  {{- end -}}
+  {{- $ids = merge $ids (dict $key .id) -}}
+{{- end -}}
+{{- $count := 0 -}}
+{{- $guide := 0 -}}
+{{- $extra := 0 -}}
+{{- range hugo.Data.loop_reading -}}
+  {{- range .items -}}
+    {{- $count = add $count 1 -}}
+    {{- if .guide }}{{ $guide = add $guide 1 }}{{ end -}}
+    {{- if not (index $ids .url) }}{{ $extra = add $extra 1 }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<div class="loop-reader" data-loop-reader>
+  <div class="lr-tools" hidden>
+    <input type="search" aria-label="搜索阅读地图" placeholder="搜模型、论文或问题，如 LoopAda" aria-controls="lr-topics">
+    <div class="lr-filters" role="group" aria-label="阅读范围">
+      <button type="button" data-scope="all" aria-pressed="true">全部 {{ $count }}</button>
+      <button type="button" data-scope="guide" aria-pressed="false">阅读指南 {{ $guide }}</button>
+      <button type="button" data-scope="extra" aria-pressed="false">延伸阅读 {{ $extra }}</button>
+    </div>
+    <div role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <div id="lr-topics">
+  {{- range $idx, $group := hugo.Data.loop_reading }}
+    <details class="lr-topic">
+      <summary>
+        <span class="lr-number">{{ printf "%02d" (add $idx 1) }}</span>
+        <span><strong>{{ .label }}</strong><span class="lr-question">{{ .ask }}</span></span>
+        <span class="lr-count">{{ len .items }} 项</span>
+      </summary>
+      <ul>
+        {{- range .items }}
+        {{- $id := index $ids .url }}
+        <li{{ if .guide }} data-guide{{ end }}>
+          <div>
+            <a class="lr-source" href="{{ .url }}" target="_blank" rel="noopener noreferrer" title="{{ .title }}">{{ .name }}</a>
+            {{- if .guide }} <small>指南</small>{{ end }}
+            <span class="lr-question">{{ .ask }}</span>
+          </div>
+          {{- if $id }}
+          <a class="lr-back" data-ref="{{ $id }}" href="#ref-{{ $id }}" aria-label="查看《{{ .name }}》的正文引用">正文 [{{ $id }}]</a>
+          {{- else }}
+          <span class="lr-extra">延伸阅读</span>
+          {{- end }}
+        </li>
+        {{- end }}
+      </ul>
+    </details>
+  {{- end }}
+  </div>
+</div>

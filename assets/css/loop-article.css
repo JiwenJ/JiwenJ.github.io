@@ -1,4 +1,4 @@
-.loop-figure {
+.loop-figure, .loop-reader {
     --lf-blue: #245973;
     --lf-orange: #ae4427;
     --lf-pale: #e6eef2;
@@ -8,13 +8,13 @@
     font-variant-numeric: tabular-nums;
     color: var(--content);
 }
-.dark .loop-figure {
+.dark .loop-figure, .dark .loop-reader {
     --lf-blue: #91d4ed;
     --lf-orange: #ffac83;
     --lf-pale: #2c404d;
     --lf-quiet: #bac6d0;
 }
-.loop-figure [hidden] { display: none; }
+.loop-figure [hidden], .loop-reader [hidden] { display: none !important; }
 .lf-options {
     display: flex;
     flex-wrap: wrap;
@@ -141,6 +141,77 @@
     overflow-wrap: anywhere;
     margin-block: 14px 0;
 }
+.post-content:has(.loop-reader) a.citation:target {
+    background: var(--tertiary);
+    color: var(--primary);
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    scroll-margin-top: min(34vh, 230px);
+}
+.loop-reader input {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--tertiary);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--content);
+    background: var(--theme);
+}
+.loop-reader input::placeholder { color: var(--lf-quiet); opacity: 1; }
+.loop-reader :is(input, button, summary):focus-visible { outline: 2px solid var(--lf-orange); outline-offset: 2px; }
+.lr-filters { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+.lr-filters button {
+    padding: 8px 12px;
+    font: 550 14px/1.4 var(--blog-sans);
+    border-radius: 5px;
+    color: var(--lf-quiet);
+}
+.lr-filters button[aria-pressed="true"] { background: var(--lf-blue); color: var(--theme); }
+.lr-filters button[aria-pressed="false"]:hover { background: var(--lf-pale); }
+.lr-tools [role=status]:not(:empty) { margin-bottom: 10px; color: var(--lf-quiet); }
+.lr-topic { border-top: 1px solid var(--border); }
+.lr-topic:last-child { border-bottom: 1px solid var(--border); }
+.lr-topic > summary {
+    display: grid;
+    grid-template-columns: 2ch 1fr auto 14px;
+    align-items: baseline;
+    gap: 12px;
+    padding: 14px 0;
+    list-style: none;
+    cursor: pointer;
+}
+.lr-topic summary::-webkit-details-marker { display: none; }
+.lr-topic summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--lf-quiet);
+    border-bottom: 1.5px solid var(--lf-quiet);
+    transform: translateY(-3px) rotate(45deg);
+}
+.lr-topic[open] summary::after { transform: rotate(225deg); }
+.lr-topic strong { color: var(--primary); font-size: 17px; }
+.lr-topic:is([open], :hover) strong, .lr-number, .lr-topic .lr-source { color: var(--lf-blue); }
+.lr-question { display: block; margin-top: 3px; font-size: 15px; line-height: 1.6; color: var(--lf-quiet); }
+.lr-topic summary .lr-question { text-wrap: balance; }
+.lr-number, .lr-count, .lr-back, .lr-extra { white-space: nowrap; font-size: 14px; }
+.lr-count, .lr-extra { color: var(--lf-quiet); }
+.lr-topic small { color: var(--lf-orange); font-size: 12px; padding-left: 5px; white-space: nowrap; }
+.blog-post .lr-topic ul { list-style: none; margin: 0 0 12px; padding: 0 0 0 28px; }
+.blog-post .lr-topic li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    margin: 0;
+    padding: 11px 0;
+    gap: 16px;
+    border-top: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+.lr-source { font-weight: 600; font-size: 16px; }
+.lr-topic .lr-back { color: var(--lf-blue); padding-block: 8px; margin-block: -8px; }
 @media (max-width: 600px) {
     .lf-options { display: grid; grid-template-columns: 1fr 1fr; }
     .lf-options button { padding: 6px 3px; font-size: 14px; }
@@ -154,8 +225,17 @@
     .lf-scale, .lf-key { font-size: 13px; }
     .post-content:has(#loop-depth) > table { font-size: 14px; }
     .blog-post .post-content:has(#loop-depth) > table :is(td, th) { padding: 8px 3px; }
+    .lr-filters { gap: 2px; }
+    .lr-filters button { font-size: 13px; padding: 10px 7px; }
+    .lr-topic > summary { gap: 8px; }
+    .lr-topic strong, .lr-source { font-size: 16px; }
+    .lr-count, .lr-extra, .lr-back { font-size: 13px; }
+    .lr-question { font-size: 14px; }
+    .blog-post .lr-topic ul { padding-left: 0; }
+    .blog-post .lr-topic li { gap: 9px; }
 }
 @media print {
+    .lr-tools { display: none; }
     .loop-figure .lf-options { display: none; }
     .loop-figure [data-loop-panel][hidden], .lf-options:not([hidden]) ~ div .lf-fallback { display: block; }
     .lf-panel { break-inside: avoid; }
