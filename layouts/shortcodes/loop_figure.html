@@ -1,0 +1,84 @@
+{{- $which := .Get 0 -}}
+{{- if eq $which "depth" -}}
+{{- $css := resources.Get "css/loop-article.css" | minify | fingerprint -}}
+{{- $js := resources.Get "js/loop-article.js" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- $models := slice
+    (dict "name" "Inkling 2 Mini" "a" 6 "b" 12 "c" 6 "r" 3 "why" "中间 12 层依次执行三遍。每一轮都读前段的输出，后两轮还通过门控接收上一轮的消息。")
+    (dict "name" "GLM-5.4" "a" 26 "b" 28 "c" 24 "r" 2 "why" "中段的权重只保存一次。第二轮进入路由器的向量已经变了，选中的专家可以不同。这里不计额外的 NextN 草稿层。")
+    (dict "name" "Huginn" "a" 2 "b" 4 "c" 2 "r" 32 "why" "这里展开 32 轮，前后各两层。Huginn 训练时会抽取轮数，32 是用来说明结构的一个取值。")
+    (dict "name" "Dory2.0" "a" 14 "b" 24 "c" 14 "r" 4 "why" "图中取四轮。中间 24 层只有三层是注意力层，其余包括 GDP 和 MLP。不同层的开销并不相同。")
+-}}
+<figure id="loop-depth" class="loop-figure" data-loop-switch aria-label="四种循环模型的权重与执行路径">
+  <div class="lf-options" role="group" aria-label="选择模型" hidden>
+    {{- range $i, $m := $models }}
+    <button type="button" aria-controls="loop-depth-{{ $i }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ $m.name }}</button>
+    {{- end }}
+  </div>
+  <div class="lf-depth-key"><span>前段与后段</span><span>同一组共享层</span></div>
+  <div aria-live="polite" aria-atomic="true">
+  {{- range $i, $m := $models -}}
+    {{- $outer := add $m.a $m.c -}}
+    {{- $stored := add $outer $m.b -}}
+    {{- $total := add $outer (mul $m.b $m.r) -}}
+    <div class="lf-panel" id="loop-depth-{{ $i }}" data-loop-panel>
+      <div class="lf-name">{{ $m.name }} · 中段执行 {{ $m.r }} 轮</div>
+      {{- range $j, $n := slice 1 $m.r }}
+      <div class="lf-depth-row">
+        <div><span>{{ if eq $j 0 }}独立层{{ else }}执行次数{{ end }}</span><b>{{ if eq $j 0 }}{{ $stored }}{{ else }}{{ $total }}{{ end }}</b></div>
+        <div class="lf-strip" style="--lf-total:{{ $total }}" aria-hidden="true">
+          <i style="--lf-span:{{ $m.a }}"></i>
+          {{- range seq $n }}<i class="lf-repeat" style="--lf-span:{{ $m.b }}"></i>{{ end }}
+          <i style="--lf-span:{{ $m.c }}"></i>
+        </div>
+      </div>
+      {{- end }}
+      <div class="lf-equation">{{ $m.a }} + <b>{{ $m.b }} × {{ $m.r }}</b> + {{ $m.c }} = {{ $total }}</div>
+      <div class="lf-explain">{{ $m.why }}</div>
+    </div>
+  {{- end }}
+  </div>
+  <figcaption><p>同一模型的两行共用刻度。每段橙色代表完整调用一次共享块，长度表示层数。切换模型后刻度随之调整。</p></figcaption>
+</figure>
+{{- else if eq $which "cache" -}}
+{{- $conditions := slice
+  (dict "name" "沿用原生前缀" "rows" (slice (slice 4.38 3.13 5.64) (slice 5.74 4.34 7.12)) "why" "前缀由原生的 1234 策略写入，只在最后的打分位置换读取方式。两个规模上都是 1133 领先。")
+  (dict "name" "各自写入前缀" "rows" (slice (slice -8.04 -9.52 -6.61) (slice -2.91 -4.38 -1.45)) "why" "从第一枚 token 开始使用各自的规则，再读自己写下的缓存。两个规模上都变成 1222 领先。")
+-}}
+<figure id="loop-cache" class="loop-figure" data-loop-switch aria-label="前缀写入方式与 KV 复用的准确率">
+  <div class="lf-options" role="group" aria-label="谁来写入前缀缓存" hidden>
+    {{- range $i, $c := $conditions }}
+    <button type="button" aria-controls="loop-cache-{{ $i }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ $c.name }}</button>
+    {{- end }}
+  </div>
+  <div class="lf-name">准确率差值 · 1133 减去 1222（百分点）</div>
+  <div class="lf-key"><span>1222 领先</span><span>1133 领先</span></div>
+  <div aria-live="polite" aria-atomic="true">
+  {{- range $i, $c := $conditions }}
+    <div class="lf-panel" id="loop-cache-{{ $i }}" data-loop-panel>
+      <div class="lf-fallback">{{ $c.name }}</div>
+      {{- range $j, $v := $c.rows -}}
+        {{- $mean := index $v 0 -}}
+        {{- $lo := index $v 1 -}}
+        {{- $hi := index $v 2 -}}
+        <div class="lf-dotrow">
+          <span>Ouro {{ if eq $j 0 }}1.4B{{ else }}2.6B{{ end }}</span>
+          <div class="lf-plot" aria-hidden="true">
+            <span style="left:{{ mul (add 10 $lo) 5 }}%;width:{{ mul (sub $hi $lo) 5 }}%"></span>
+            <b style="left:{{ mul (add 10 $mean) 5 }}%"></b>
+          </div>
+          <strong>{{ if gt $mean 0 }}+{{ end }}{{ $mean }}</strong>
+          <span class="lf-ci">95% 区间 [{{ $lo }}, {{ $hi }}]</span>
+        </div>
+      {{- end }}
+      <div class="lf-scale" aria-hidden="true"><span>−10</span><span>0</span><span>+10</span></div>
+      <div class="lf-explain">{{ $c.why }}</div>
+    </div>
+  {{- end }}
+  </div>
+  <figcaption><p>据 Li 和 Li 的表 D.12 重绘，采用合并分词（Merged）的结果。各点为 1,280 道 MMLU-Pro 题的准确率差，横线为论文给出的同时 95% 置信区间。</p></figcaption>
+</figure>
+{{- else -}}
+  {{- errorf "Unknown loop figure %q" $which -}}
+{{- end -}}

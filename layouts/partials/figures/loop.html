@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+     focusable="false" style="color:var(--figure-ink,currentColor)">
+  <g stroke-dasharray="1 5" opacity=".28">
+    <path d="M20 36H280M20 80H280M20 124H280M52 20V140M150 20V140M248 20V140"/>
+  </g>
+  <g stroke-width="1.7">
+    <path d="M15 90H288M77 86L82 90L77 94M221 86L226 90L221 94M283 86L288 90L283 94"/>
+    {{- range $x := slice 29 42 239 252 }}
+      <g transform="translate({{ $x }} 0)">
+        <path d="M0 68L16 61V112L0 119Z" fill="var(--figure-paper)"/>
+        <path d="M0 68L16 61V112L0 119Z" fill="currentColor" opacity=".17"/>
+      </g>
+    {{- end }}
+    <rect x="89" y="48" width="122" height="85" rx="12" fill="var(--figure-paper)" stroke-dasharray="3 4" opacity=".9"/>
+    <path d="M90 90H210"/>
+    {{- range $i, $x := slice 104 123 142 161 180 }}
+      <g transform="translate({{ $x }} 0)">
+        <path d="M0 68L16 61V112L0 119Z" fill="var(--figure-paper)"/>
+        <path d="M0 68L16 61V112L0 119Z" fill="currentColor" fill-opacity="{{ index (slice ".16" ".28" ".42" ".56" ".7") $i }}"/>
+      </g>
+    {{- end }}
+  </g>
+  <g stroke="var(--figure-accent)" stroke-width="2.8">
+    <path d="M219 90V49Q219 27 197 27H103Q81 27 81 49V70"/>
+    <path d="M75 63L81 71L87 63"/>
+    <circle cx="219" cy="90" r="3.6" fill="var(--figure-accent)"/>
+    <circle cx="149" cy="27" r="4.5" fill="var(--figure-paper)"/>
+  </g>
+</svg>

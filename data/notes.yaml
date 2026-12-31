@@ -1,4 +1,8 @@
 # Short English introductions for the illustrated notes on the homepage.
+looped-transformers:
+  figure: loop
+  title: Looped Transformers
+  blurb: When a second pass helps, how much of the gain comes from sharing weights?
 curriculum-learning:
   figure: curriculum
   title: Curriculum learning

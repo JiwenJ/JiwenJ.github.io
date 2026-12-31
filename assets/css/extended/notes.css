@@ -9,6 +9,7 @@
     border-radius: 10px;
     overflow: hidden;
 }
+.note-loop { --figure-ink: #245973; --figure-accent: #bd4b2c; --figure-paper: #f9f1e2; }
 .note-hyperball { --figure-ink: #11776c; --figure-paper: #e9f6f3; }
 .note-curriculum { --figure-ink: #9a4560; --figure-accent: #13767a; --figure-paper: #fbeef0; }
 .note-mup { --figure-ink: #6653b3; --figure-paper: #f1effb; }
@@ -17,6 +18,7 @@
     --figure-accent: #ffbb71;
     --figure-paper: #182a40;
 }
+.dark .note-loop { --figure-ink: #92d1e8; --figure-accent: #ffac83; --figure-paper: #2c2926; }
 .dark .note-hyperball { --figure-ink: #7bdecf; --figure-paper: #142e33; }
 .dark .note-curriculum { --figure-ink: #ffb0bd; --figure-accent: #73d9cf; --figure-paper: #3e252d; }
 .dark .note-mup { --figure-ink: #c1afff; --figure-paper: #27253e; }
@@ -52,12 +54,25 @@
     gap: 16px;
 }
 @media (min-width: 801px) {
-    .note-grid:has(> :nth-child(4):last-child) {
+    .note-grid:has(> :is(:nth-child(4), :nth-child(5)):last-child) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .note-grid:has(> :nth-child(5):last-child) > .note-tile:first-child {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 29% 1fr;
+        column-gap: 14px;
+        align-items: center;
+    }
+    .note-grid:has(> :nth-child(5):last-child) > :first-child .note-figure {
+        grid-row: span 3;
+        height: 100%;
+        min-height: 136px;
+    }
+    .note-grid:has(> :nth-child(5):last-child) > :first-child h3 { margin-top: 6px; }
 }
 @media (min-width: 1024px) {
-    .note-grid:has(> :nth-child(4):last-child) {
+    .note-grid:has(> :is(:nth-child(4), :nth-child(5)):last-child) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
