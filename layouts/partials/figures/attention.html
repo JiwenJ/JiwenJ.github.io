@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" fill="none"
+     aria-hidden="true" focusable="false" style="color:var(--figure-ink)">
+  {{- /* Four groups of tokens. Two of them contribute to the highlighted query. */}}
+  {{- range $i := seq 0 3 }}
+  <g transform="translate({{ add 18 (mul 69 $i) }} 0)">
+    {{- $selected := or (eq $i 0) (eq $i 2) }}
+    <rect width="57" height="48" y="20" rx="5" stroke="{{ if $selected }}var(--figure-accent){{ else }}currentColor{{ end }}"
+      stroke-width="1.6" {{ if not $selected }}stroke-dasharray="3 4" opacity=".48"{{ end }}/>
+    {{- range $j := seq 0 3 }}
+      <rect x="{{ add 6 (mul $j 12) }}" y="26" width="9" height="36" rx="1.5"
+        {{- if and $selected (eq $j (add $i 1)) }} fill="var(--figure-accent)"
+        {{- else }} fill="currentColor" opacity="{{ index (slice ".25" ".38" ".55" ".76") (mod (add (mul $i 3) $j) 4) }}"{{ end }}/>
+    {{- end }}
+    <path d="M28.5 68v13" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+    <circle cx="28.5" cy="84" r="5" fill="{{ if $selected }}var(--figure-accent){{ else }}currentColor{{ end }}"{{ if not $selected }} opacity=".4"{{ end }}/>
+  </g>
+  {{- end }}
+  <path d="M46.5 87C46.5 118 123 103 144 128M184.5 87C184.5 109 159 110 154 128" stroke="var(--figure-accent)" stroke-width="2.6"/>
+  <circle cx="150" cy="133" r="10" fill="var(--figure-paper)" stroke="currentColor" stroke-width="2.4"/>
+  <circle cx="150" cy="133" r="4.2" fill="currentColor"/>
+</svg>

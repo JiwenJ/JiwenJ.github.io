@@ -1,4 +1,8 @@
 # Short English introductions for the illustrated notes on the homepage.
+attention:
+  figure: attention
+  title: Long-context attention
+  blurb: Which tokens does a model keep, and which ones does it read again?
 looped-transformers:
   figure: loop
   title: Looped Transformers

@@ -1,0 +1,156 @@
+{{- $kind := .Get 0 -}}
+{{- if not (.Page.Store.Get "attention-loaded") -}}
+  {{- .Page.Store.Set "attention-loaded" true -}}
+  {{- $css := resources.Get "css/attention.css" | minify | fingerprint -}}
+  {{- $js := resources.Get "js/attention.js" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end -}}
+{{- if eq $kind "heads" -}}
+<figure class="attn" id="attn-heads" aria-label="八个查询头分别使用八组、两组和一组 KV">
+  <div class="at-heads">
+    {{- range $i, $groups := slice 8 2 1 -}}
+      {{- $per := div 8 $groups -}}
+      <div>
+        <b>{{ index (slice "MHA" "GQA" "MQA") $i }}</b>
+        <svg viewBox="0 0 144 84" aria-hidden="true" fill="var(--ink)">
+          {{- range $j := seq 0 7 -}}
+            {{- $q := add 9 (mul $j 18) -}}
+            {{- $kv := mul $per (add 9 (mul 18 (div $j $per))) -}}
+            <path d="M{{ $q }} 19 C{{ $q }} 40 {{ $kv }} 40 {{ $kv }} 64" stroke="currentColor" opacity=".6" stroke-width="1.3" fill="none"/>
+            <circle cx="{{ $q }}" cy="13" r="5.8"/>
+          {{- end -}}
+          {{- range $j := seq 0 (sub $groups 1) }}
+            <g transform="translate({{ mul $per (add 9 (mul 18 $j)) }} 63)" fill="var(--index)">
+              <rect x="-7" width="6" height="14" rx="1.5"/>
+              <rect x="1" width="6" height="14" rx="1.5" opacity=".65"/>
+            </g>
+          {{- end }}
+        </svg>
+        <span>{{ $groups }} 组 KV</span>
+      </div>
+    {{- end }}
+  </div>
+  <figcaption><p>图 1　用 8 个查询头画出共享关系。每个蓝点是一个查询头，每对橙色竖条是一个 KV 头在某个位置写下的 K 和 V。沿线往下看，就能找到各查询头读取的那一对。</p></figcaption>
+</figure>
+
+{{- else if eq $kind "cache" -}}
+<figure class="attn" id="attn-cache" aria-label="比较 DSA 的常驻缓存和每步读取量">
+  <div class="at-controls">
+    <label>可见长度
+      <select name="length">
+        {{- range slice 2 4 8 16 32 64 128 }}
+        <option value="{{ mul . 1024 }}"{{ if eq . 128 }} selected{{ end }}>{{ . }}K</option>
+        {{- end }}
+      </select>
+    </label>
+    <label>主缓存
+      <select name="width">
+        <option value="1152">BF16 · 1,152 B</option>
+        <option value="656">混合 FP8 · 656 B</option>
+      </select>
+    </label>
+  </div>
+  <div class="at-key"><span>主 KV</span><span>索引 K 和缩放因子</span></div>
+  <div aria-live="polite" aria-atomic="true">
+    {{- range $i, $name := slice "单层常驻" "单步读取" }}
+    <div class="at-bar-row">
+      <div class="at-label"><b>{{ $name }}</b><strong>{{ if $i }}18.75{{ else }}160.5{{ end }} MiB</strong></div>
+      <div class="at-bar" aria-hidden="true">
+        <i style="width:{{ if $i }}1.402{{ else }}89.72{{ end }}%"></i><i style="width:10.28%"></i>
+      </div>
+      <div class="at-detail">{{ if $i }}2.25{{ else }}144{{ end }} MiB 主 KV ＋ 16.5 MiB 索引</div>
+    </div>
+    {{- end }}
+    <div class="at-result">128K 下，主分支选中 1.56% 的位置，索引占单步读取量的 88%。</div>
+  </div>
+  <figcaption><p>图 2　两行共用线性刻度。每条需要的数据只读一次，主分支最多选 2,048 条。索引按每条 132 字节计算。只计单序列单层的有效数据，不计分页、重复访存、临时张量与权重。</p></figcaption>
+</figure>
+
+{{- else if eq $kind "selection" -}}
+<figure class="attn" id="attn-selection" aria-label="相同的八个读取名额能保留多少稠密注意力概率">
+  <div class="at-controls">
+    <label>重要位置
+      <select name="stride">
+        <option value="1">连续 4 格</option>
+        <option value="4">每块 1 格</option>
+      </select>
+    </label>
+    <label class="at-range">起点
+      <input name="start" type="range" min="1" max="20" step="1" value="5">
+      <output>5</output>
+    </label>
+  </div>
+  <div class="at-key"><span>读到的位置</span><span class="at-signal">重要位置</span></div>
+  <div class="at-rows" aria-live="polite" aria-atomic="true">
+    {{- range $i, $name := slice "逐个选 8 格" "选 2 块，含末块" "只看最近 8 格" }}
+    <div class="at-selection-row">
+      <div class="at-label"><b>{{ $name }}</b><strong>{{ if eq $i 2 }}8 / 188 · 4.3%{{ else }}164 / 188 · 87.2%{{ end }}</strong></div>
+      <div class="at-strip" aria-hidden="true">
+        {{- range seq 1 32 }}
+          {{- $target := and (ge . 5) (le . 8) -}}
+          <i{{ if or (gt . 28) (and $target (lt $i 2)) (and (eq $i 2) (gt . 24)) }} class="at-read"{{ end }}{{ if $target }} data-important{{ end }}></i>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+    <div class="at-axis" aria-hidden="true">{{ range seq 4 4 32 }}<span>{{ . }}</span>{{ end }}</div>
+    <div class="at-result">重要位置在第 5、6、7、8 格。按块读取命中其中 4 格。</div>
+  </div>
+  <figcaption><p>图 3　每 4 格一块。橙点从左到右的权重为 64、48、32、16，其余格子各为 1。分子是读到的权重之和，分母是全部权重。块分取最大值，同分优先靠后的位置。图中只模拟选取规则。</p></figcaption>
+</figure>
+
+{{- else if eq $kind "yoco" -}}
+<figure class="attn" id="attn-yoco" aria-label="YOCO 在两种输出要求下需要计算的位置">
+  <div class="at-controls" role="group" aria-label="选择要计算的输出">
+    <button type="button" aria-pressed="true" data-task="last">只预测下一词</button>
+    <button type="button" aria-pressed="false" data-task="all">逐位置打分</button>
+  </div>
+  <div class="at-yoco-grid" aria-hidden="true">
+    <b>上半段</b>
+    <div class="at-stack at-cross">{{ range seq 32 }}<i></i>{{ end }}</div>
+    <b>全局 KV</b>
+    <div class="at-stack at-bank">{{ range seq 8 }}<i></i>{{ end }}</div>
+    <b>下半段</b>
+    <div class="at-stack">{{ range seq 32 }}<i></i>{{ end }}</div>
+    <span>位置</span>
+    <div class="at-stack">{{ range seq 8 }}<span>{{ . }}</span>{{ end }}</div>
+  </div>
+  <div class="at-result" aria-live="polite">只预测下一词时，下半段算 32 格，上半段只算末列 4 格，共 36 格。</div>
+  <figcaption><p>图 4　从下往上读。蓝格表示一层在一个位置计算输出，空格可以跳过。橙色横排是由中间表示投影得到的一份全局 KV，供上面四层查询。格数只说明依赖关系，每格的计算量不同。</p></figcaption>
+</figure>
+
+{{- else if eq $kind "layers" -}}
+<figure class="attn" id="attn-layers" aria-label="DeepSeek-V4.1-Flash 的四十层全局 KV 与索引来源">
+  {{- $writers := slice 3 9 15 21 -}}
+  {{- $reindex := slice 25 29 33 37 -}}
+  <div class="at-key at-modes"><span>Full</span><span>Reindex</span><span>Reuse</span><span>仅窗口</span></div>
+  <div role="radiogroup" aria-label="选择模型层">
+    {{- range $i, $label := slice "编码器" "解码器" }}
+    <div class="at-label"><b>{{ $label }}</b><span>{{ if $i }}一条记录 / token{{ else }}全局分支每 2 个 token 一条记录{{ end }}</span></div>
+    <div class="at-layers">
+      {{- range $j := seq 1 20 -}}
+        {{- $layer := add $j (mul $i 20) -}}
+        {{- $mode := "Reuse" -}}
+        {{- if le $layer 2 }}{{ $mode = "SWA" }}{{ else if in $writers $layer }}{{ $mode = "Full" }}{{ else if in $reindex $layer }}{{ $mode = "Reindex" }}{{ end -}}
+        <label data-mode="{{ $mode }}">
+          <input type="radio" name="attn-layer" value="{{ $layer }}" aria-label="第 {{ $layer }} 层，{{ $mode }}"{{ if eq $layer 26 }} checked{{ end }} disabled>
+          <span>{{ $layer }}</span>
+        </label>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="at-sources">
+      <div>当前层<b>26 · Reuse</b></div>
+      <div>全局 KV 来自<b>第 21 层</b></div>
+      <div>名单来自<b>第 25 层</b></div>
+    </div>
+    <div class="at-result">直接使用第 25 层的 512 个位置。本层用自己的主 query 重新计算注意力。</div>
+  </div>
+  <figcaption><p>图 5　按 V4.1-Flash 公开配置绘制，假设可见长度为 128K。选择层号查看全局缓存与名单的来源。所有层都有自己的 128 个位置的局部窗口，图中省略了草稿预测层。</p></figcaption>
+</figure>
+{{- else -}}
+  {{- errorf "Unknown attention figure %q" $kind -}}
+{{- end -}}
